@@ -26,6 +26,8 @@ import { Reveal } from './Reveal';
 
 interface ProjectsSectionProps {
   lang: Lang;
+  totalDownloads?: number;
+  onTrackDownload?: (version: string) => void;
 }
 
 const ROI_STREAM = [4.56, 4.63, 4.59, 4.68, 4.64, 4.74, 4.67, 4.81, 4.72, 4.86, 4.79, 4.91];
@@ -323,7 +325,11 @@ const IdeaLabMiniPreview: React.FC<{ lang: Lang }> = ({ lang }) => {
   );
 };
 
-export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ lang }) => {
+export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
+  lang,
+  totalDownloads = 0,
+  onTrackDownload,
+}) => {
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>('all');
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
 
@@ -548,6 +554,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ lang }) => {
                 <a
                   href={selectedProject.downloadUrl}
                   download={selectedProject.downloadFileName || true}
+                  onClick={() => onTrackDownload?.(selectedProject.version)}
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium bg-[#1D1D1F] dark:bg-white text-white dark:text-[#1D1D1F] hover:opacity-90 active:scale-[0.98] transition-all shadow-sm"
                 >
                   <Download className="w-4 h-4" />
@@ -558,6 +565,11 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ lang }) => {
                         ? '直接下载安装包 (.zip)'
                         : 'Download Package (.zip)'}
                   </span>
+                  {totalDownloads > 0 && (
+                    <span className="ml-0.5 px-2 py-0.5 rounded-full text-[11px] font-mono bg-white/15 dark:bg-black/10">
+                      {totalDownloads}
+                    </span>
+                  )}
                 </a>
               )}
 

@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowRight,
+  BarChart3,
   BookOpen,
   Compass,
   Download,
@@ -27,6 +28,8 @@ interface CommandPaletteProps {
   onToggleTheme: () => void;
   onToggleOverdrive: () => void;
   onOpenQr: () => void;
+  onOpenStats: () => void;
+  onTrackDownload: (version: string) => void;
   onCopy: (text: string, feedback: string) => void;
 }
 
@@ -50,6 +53,8 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   onToggleTheme,
   onToggleOverdrive,
   onOpenQr,
+  onOpenStats,
+  onTrackDownload,
   onCopy,
 }) => {
   const [query, setQuery] = useState('');
@@ -158,6 +163,18 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         },
       },
       {
+        id: 'act-open-stats',
+        group: 'action',
+        label: lang === 'zh' ? '查看：访问量与插件下载统计' : 'Open Visit & Download Analytics',
+        hint: 'Stats',
+        keywords: 'stats analytics visits downloads 统计 访问量 下载量 后台 数据',
+        icon: <BarChart3 className="w-4 h-4 text-[#0071E3] dark:text-[#2997FF]" />,
+        run: () => {
+          onClose();
+          onOpenStats();
+        },
+      },
+      {
         id: 'act-download-plugin',
         group: 'action',
         label:
@@ -169,6 +186,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         icon: <Download className="w-4 h-4 text-emerald-500" />,
         run: () => {
           if (qianchuanProject.downloadUrl) {
+            onTrackDownload(qianchuanProject.version);
             const link = document.createElement('a');
             link.href = qianchuanProject.downloadUrl;
             link.download = qianchuanProject.downloadFileName || 'Kamisama-Qianchuan.zip';
@@ -236,6 +254,8 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
     onClose,
     onCopy,
     onOpenQr,
+    onOpenStats,
+    onTrackDownload,
     onToggleLang,
     onToggleTheme,
     onToggleOverdrive,

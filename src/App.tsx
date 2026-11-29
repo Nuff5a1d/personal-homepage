@@ -1,11 +1,12 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { Command, Copy, QrCode, X } from 'lucide-react';
+import { BarChart3, Command, Copy, QrCode, X } from 'lucide-react';
 import { CommandPalette } from './components/CommandPalette';
 import { ContactSection } from './components/ContactSection';
 import { HeroBento } from './components/HeroBento';
 import { Navbar } from './components/Navbar';
 import { NotesSection } from './components/NotesSection';
 import { ProjectsSection } from './components/ProjectsSection';
+import { SiteStatsData, StatsModal } from './components/StatsModal';
 import { Toast } from './components/Toast';
 import { Lang, PROFILE, UI_TEXT } from './data/profile';
 import { useModalEffect } from './hooks/useModalEffect';
@@ -24,6 +25,15 @@ export default function App() {
   const [toastMsg, setToastMsg] = useState<string | null>(null);
   const [qrModal, setQrModal] = useState<'wechat' | 'official' | null>(null);
   const [paletteOpen, setPaletteOpen] = useState(false);
+  const [statsOpen, setStatsOpen] = useState(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      return params.has('stats');
+    } catch {
+      return false;
+    }
+  });
+  const [siteStats, setSiteStats] = useState<SiteStatsData | null>(null);
   const [glitchOverdrive, setGlitchOverdrive] = useState(false);
 
   const closeQrModal = useCallback(() => setQrModal(null), []);
@@ -86,6 +96,81 @@ export default function App() {
     [showToast]
   );
 
+  // Record homepage visit once per browser session & fetch latest counts
+  useEffect(() => {
+    const todayKey = new Date().toISOString().slice(0, 10);
+    const sessionKey = 'kamisama_visit_tracked_session';
+    const uvKey = 'kamisama_uv_last_day';
+
+    const alreadyTracked = sessionStorage.getItem(sessionKey) === '1';
+    const isNewVisitor = localStorage.getItem(uvKey) !== todayKey;
+
+    if (!alreadyTracked) {
+      sessionStorage.setItem(sessionKey, '1');
+      if (isNewVisitor) {
+        localStorage.setItem(uvKey, todayKey);
+      }
+      fetch('/api/stats', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ event: 'visit', isNewVisitor }),
+        keepalive: true,
+      })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (data && typeof data.totalDownloads === 'number') {
+            setSiteStats(data as SiteStatsData);
+          }
+        })
+        .catch(() => {
+          // Ignore on local dev without Pages Functions
+        });
+    } else {
+      fetch('/api/stats', { cache: 'no-store' })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (data && typeof data.totalDownloads === 'number') {
+            setSiteStats(data as SiteStatsData);
+          }
+        })
+        .catch(() => {
+          // Ignore on local dev
+        });
+    }
+  }, []);
+
+  const handleTrackDownload = useCallback((version: string) => {
+    const payload = JSON.stringify({ event: 'download', version });
+    // Optimistically update local counter immediately
+    setSiteStats((prev) =>
+      prev
+        ? {
+            ...prev,
+            totalDownloads: prev.totalDownloads + 1,
+            todayDownloads: prev.todayDownloads + 1,
+          }
+        : prev
+    );
+
+    try {
+      if (navigator.sendBeacon) {
+        const blob = new Blob([payload], { type: 'application/json' });
+        if (navigator.sendBeacon('/api/stats', blob)) return;
+      }
+    } catch {
+      // Fallback to keepalive fetch
+    }
+
+    fetch('/api/stats', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: payload,
+      keepalive: true,
+    }).catch(() => {
+      // Non-blocking telemetry
+    });
+  }, []);
+
   const handleToggleOverdrive = useCallback(() => {
     setGlitchOverdrive((prev) => {
       const next = !prev;
@@ -126,7 +211,11 @@ export default function App() {
           onOpenQr={() => setQrModal('wechat')}
           glitchOverdrive={glitchOverdrive}
         />
-        <ProjectsSection lang={lang} />
+        <ProjectsSection
+          lang={lang}
+          totalDownloads={siteStats?.totalDownloads ?? 0}
+          onTrackDownload={handleTrackDownload}
+        />
         <NotesSection lang={lang} onCopy={handleCopy} />
         <ContactSection
           lang={lang}
@@ -143,6 +232,16 @@ export default function App() {
         </div>
 
         <div className="flex flex-wrap items-center justify-center gap-2.5">
+          <button
+            type="button"
+            onClick={() => setStatsOpen(true)}
+            aria-label="Open stats dashboard"
+            title={lang === 'zh' ? '查看访问与下载统计' : 'View Analytics'}
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-mono bg-black/[0.035] dark:bg-white/[0.05] hover:bg-black/[0.07] dark:hover:bg-white/[0.1] text-zinc-500 dark:text-zinc-400 transition-colors"
+          >
+            <BarChart3 className="w-3 h-3" />
+            <span>{lang === 'zh' ? '统计' : 'Stats'}</span>
+          </button>
           <button
             type="button"
             onClick={() => setPaletteOpen(true)}
@@ -166,7 +265,18 @@ export default function App() {
         onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
         onToggleOverdrive={handleToggleOverdrive}
         onOpenQr={() => setQrModal('wechat')}
+        onOpenStats={() => setStatsOpen(true)}
+        onTrackDownload={handleTrackDownload}
         onCopy={handleCopy}
+      />
+
+      {/* Homepage Visits & Plugin Downloads Analytics Modal */}
+      <StatsModal
+        isOpen={statsOpen}
+        onClose={() => setStatsOpen(false)}
+        lang={lang}
+        initialStats={siteStats}
+        onStatsLoaded={setSiteStats}
       />
 
       {/* WeChat / Official Account QR Code Enlarged Modal */}
