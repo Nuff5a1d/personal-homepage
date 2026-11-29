@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Command, Languages, Moon, Sun, Zap } from 'lucide-react';
 import { Lang, PROFILE, UI_TEXT } from '../data/profile';
 
@@ -8,6 +8,7 @@ interface NavbarProps {
   theme: 'dark' | 'light';
   onToggleTheme: () => void;
   onOpenPalette: () => void;
+  onSecretTrigger?: () => void;
   glitchOverdrive: boolean;
 }
 
@@ -17,10 +18,31 @@ export const Navbar: React.FC<NavbarProps> = ({
   theme,
   onToggleTheme,
   onOpenPalette,
+  onSecretTrigger,
   glitchOverdrive,
 }) => {
   const [scrollProgress, setScrollProgress] = useState(0);
   const [activeSection, setActiveSection] = useState<string>('#overview');
+  const tapCountRef = useRef(0);
+  const tapTimerRef = useRef<number | null>(null);
+
+  const handleBrandClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    tapCountRef.current += 1;
+    if (tapTimerRef.current) {
+      window.clearTimeout(tapTimerRef.current);
+    }
+    if (tapCountRef.current >= 5) {
+      e.preventDefault();
+      tapCountRef.current = 0;
+      tapTimerRef.current = null;
+      onSecretTrigger?.();
+      return;
+    }
+    tapTimerRef.current = window.setTimeout(() => {
+      tapCountRef.current = 0;
+      tapTimerRef.current = null;
+    }, 1800);
+  };
 
   const navItems = [
     { href: '#overview', label: UI_TEXT.nav.overview[lang] },
@@ -75,10 +97,11 @@ export const Navbar: React.FC<NavbarProps> = ({
 
       <header className="sticky top-4 z-40 px-4 sm:px-8 lg:px-12 xl:px-16 mb-6">
         <div className="w-full max-w-[1800px] mx-auto flex items-center justify-between gap-2 sm:gap-3 px-3 sm:px-4 py-2 rounded-full bg-white/75 dark:bg-[#161618]/75 border border-black/[0.07] dark:border-white/[0.1] backdrop-blur-2xl shadow-[0_8px_30px_rgba(0,0,0,0.05)] dark:shadow-[0_12px_36px_rgba(0,0,0,0.45)]">
-          {/* Brand mark with real avatar — shrink-0 & whitespace-nowrap prevents orphan line wrap */}
+          {/* Brand mark with real avatar — 5 rapid taps opens owner-only stats modal */}
           <a
             href="#overview"
-            className="flex items-center gap-2.5 pl-0.5 pr-1.5 py-0.5 rounded-full hover:opacity-85 transition-opacity shrink-0"
+            onClick={handleBrandClick}
+            className="flex items-center gap-2.5 pl-0.5 pr-1.5 py-0.5 rounded-full hover:opacity-85 transition-opacity shrink-0 select-none"
           >
             {PROFILE.avatarUrl ? (
               <img

@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, MessageSquare, QrCode, Zap } from 'lucide-react';
 import { Lang, PROFILE, UI_TEXT } from '../data/profile';
 import { BentoCard } from './BentoCard';
@@ -6,16 +6,37 @@ import { BentoCard } from './BentoCard';
 interface HeroBentoProps {
   lang: Lang;
   onOpenQr: () => void;
+  onSecretTrigger?: () => void;
   glitchOverdrive?: boolean;
 }
 
 export const HeroBento: React.FC<HeroBentoProps> = ({
   lang,
   onOpenQr,
+  onSecretTrigger,
   glitchOverdrive = false,
 }) => {
   const [timeStr, setTimeStr] = useState('');
   const [parallax, setParallax] = useState({ x: 0, y: 0 });
+  const avatarTapCountRef = useRef(0);
+  const avatarTapTimerRef = useRef<number | null>(null);
+
+  const handleAvatarTap = useCallback(() => {
+    avatarTapCountRef.current += 1;
+    if (avatarTapTimerRef.current) {
+      window.clearTimeout(avatarTapTimerRef.current);
+    }
+    if (avatarTapCountRef.current >= 5) {
+      avatarTapCountRef.current = 0;
+      avatarTapTimerRef.current = null;
+      onSecretTrigger?.();
+      return;
+    }
+    avatarTapTimerRef.current = window.setTimeout(() => {
+      avatarTapCountRef.current = 0;
+      avatarTapTimerRef.current = null;
+    }, 1800);
+  }, [onSecretTrigger]);
 
   useEffect(() => {
     const updateClock = () => {
@@ -63,10 +84,14 @@ export const HeroBento: React.FC<HeroBentoProps> = ({
                 <img
                   src={PROFILE.avatarUrl}
                   alt={PROFILE.name[lang]}
-                  className="w-14 h-14 sm:w-[68px] sm:h-[68px] rounded-[20px] object-cover ring-1 ring-black/10 dark:ring-white/15 shadow-lg shrink-0"
+                  onClick={handleAvatarTap}
+                  className="w-14 h-14 sm:w-[68px] sm:h-[68px] rounded-[20px] object-cover ring-1 ring-black/10 dark:ring-white/15 shadow-lg shrink-0 select-none"
                 />
               ) : (
-                <div className="w-14 h-14 rounded-[20px] bg-zinc-900 text-white flex items-center justify-center text-xl font-bold shrink-0">
+                <div
+                  onClick={handleAvatarTap}
+                  className="w-14 h-14 rounded-[20px] bg-zinc-900 text-white flex items-center justify-center text-xl font-bold shrink-0 select-none"
+                >
                   {PROFILE.avatarMonogram}
                 </div>
               )}

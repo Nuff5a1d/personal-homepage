@@ -62,12 +62,15 @@ export default function App() {
     document.title = PROFILE.name[lang];
   }, [lang]);
 
-  // Global Cmd+K / Ctrl+K shortcut for Command Palette
+  // Global Cmd+K / Ctrl+K for Command Palette, and Ctrl/Cmd+Shift+S for owner-only stats
   useEffect(() => {
     const handleGlobalKey = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      if ((e.metaKey || e.ctrlKey) && !e.shiftKey && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         setPaletteOpen((prev) => !prev);
+      } else if ((e.metaKey || e.ctrlKey) && e.shiftKey && e.key.toLowerCase() === 's') {
+        e.preventDefault();
+        setStatsOpen((prev) => !prev);
       }
     };
     window.addEventListener('keydown', handleGlobalKey);
@@ -183,6 +186,7 @@ export default function App() {
         theme={theme}
         onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
         onOpenPalette={() => setPaletteOpen(true)}
+        onSecretTrigger={() => setStatsOpen(true)}
         glitchOverdrive={glitchOverdrive}
       />
 
@@ -190,6 +194,7 @@ export default function App() {
         <HeroBento
           lang={lang}
           onOpenQr={() => setQrModal('wechat')}
+          onSecretTrigger={() => setStatsOpen(true)}
           glitchOverdrive={glitchOverdrive}
         />
         <ProjectsSection

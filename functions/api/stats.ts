@@ -37,7 +37,6 @@ interface TrackPayload {
 }
 
 const STATS_KEY = 'kamisama_site_stats_v1';
-const FALLBACK_ADMIN_KEY = 'kamisama2026';
 
 const jsonResponse = (body: Record<string, unknown>, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -145,14 +144,15 @@ const buildSummaryResponse = (stats: StoredStats, kvBound: boolean) => {
 };
 
 const isAuthorized = (context: PagesContext): boolean => {
-  const expectedKey = (context.env.STATS_ADMIN_KEY || FALLBACK_ADMIN_KEY).trim();
+  const expectedKey = (context.env.STATS_ADMIN_KEY || '').trim();
+  if (!expectedKey) return false;
   const url = new URL(context.request.url);
   const providedKey = (
     context.request.headers.get('x-stats-key') ||
     url.searchParams.get('key') ||
     ''
   ).trim();
-  return Boolean(expectedKey) && providedKey === expectedKey;
+  return providedKey === expectedKey;
 };
 
 /** 仅携带正确管理员暗号的 GET 请求才可读取统计数据，普通访客返回 401 */
