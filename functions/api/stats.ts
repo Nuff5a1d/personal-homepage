@@ -6,6 +6,8 @@ interface KVNamespaceLike {
 interface Env {
   /** Cloudflare Pages KV 绑定，变量名填写 STATS_KV */
   STATS_KV?: KVNamespaceLike;
+  /** 仅作者本人可见的统计暗号（在 Cloudflare Pages 环境变量配置 STATS_ADMIN_KEY） */
+  STATS_ADMIN_KEY?: string;
 }
 
 interface PagesContext {
@@ -35,6 +37,7 @@ interface TrackPayload {
 }
 
 const STATS_KEY = 'kamisama_site_stats_v1';
+const FALLBACK_ADMIN_KEY = 'kamisama2026';
 
 const jsonResponse = (body: Record<string, unknown>, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -52,7 +55,7 @@ const getShanghaiDate = (): string => {
     month: '2-digit',
     day: '2-digit',
   });
-  return formatter.format(new Date()); // YYYY-MM-DD
+  return formatter.format(new Date());
 };
 
 const emptyStats = (): StoredStats => ({
@@ -99,7 +102,6 @@ const buildSummaryResponse = (stats: StoredStats, kvBound: boolean) => {
   const today = getShanghaiDate();
   const todayStat = stats.daily[today] || { visits: 0, uniqueVisitors: 0, downloads: 0 };
 
-  // Build ordered last 7 days series (Shanghai date)
   const recentDays: Array<{
     date: string;
     label: string;
@@ -120,7 +122,7 @@ const buildSummaryResponse = (stats: StoredStats, kvBound: boolean) => {
     const rec = stats.daily[dateKey] || { visits: 0, uniqueVisitors: 0, downloads: 0 };
     recentDays.push({
       date: dateKey,
-      label: dateKey.slice(5), // MM-DD
+      label: dateKey.slice(5),
       visits: rec.visits,
       uniqueVisitors: rec.uniqueVisitors,
       downloads: rec.downloads,
@@ -142,7 +144,22 @@ const buildSummaryResponse = (stats: StoredStats, kvBound: boolean) => {
   });
 };
 
+const isAuthorized = (context: PagesContext): boolean => {
+  const expectedKey = (context.env.STATS_ADMIN_KEY || FALLBACK_ADMIN_KEY).trim();
+  const url = new URL(context.request.url);
+  const providedKey = (
+    context.request.headers.get('x-stats-key') ||
+    url.searchParams.get('key') ||
+    ''
+  ).trim();
+  return Boolean(expectedKey) && providedKey === expectedKey;
+};
+
+/** 仅携带正确管理员暗号的 GET 请求才可读取统计数据，普通访客返回 401 */
 export async function onRequestGet(context: PagesContext): Promise<Response> {
+  if (!isAuthorized(context)) {
+    return jsonResponse({ ok: false, error: 'Unauthorized' }, 401);
+  }
   if (!context.env.STATS_KV) {
     return buildSummaryResponse(emptyStats(), false);
   }
@@ -150,6 +167,7 @@ export async function onRequestGet(context: PagesContext): Promise<Response> {
   return buildSummaryResponse(stats, true);
 }
 
+/** 公开写入埋点接口：只记录计数，绝不向普通访客返回任何统计数字 */
 export async function onRequestPost(context: PagesContext): Promise<Response> {
   try {
     let payload: TrackPayload = {};
@@ -164,7 +182,7 @@ export async function onRequestPost(context: PagesContext): Promise<Response> {
     }
 
     if (!context.env.STATS_KV) {
-      return jsonResponse({ ok: true, kvBound: false, recorded: false });
+      return jsonResponse({ ok: true, recorded: false });
     }
 
     const stats = await loadStats(context.env.STATS_KV);
@@ -192,7 +210,7 @@ export async function onRequestPost(context: PagesContext): Promise<Response> {
 
     await context.env.STATS_KV.put(STATS_KEY, JSON.stringify(stats));
 
-    return buildSummaryResponse(stats, true);
+    return jsonResponse({ ok: true, recorded: true });
   } catch {
     return jsonResponse({ ok: false, error: 'Invalid request body' }, 400);
   }

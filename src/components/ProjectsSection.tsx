@@ -26,7 +26,6 @@ import { Reveal } from './Reveal';
 
 interface ProjectsSectionProps {
   lang: Lang;
-  totalDownloads?: number;
   onTrackDownload?: (version: string) => void;
 }
 
@@ -327,7 +326,6 @@ const IdeaLabMiniPreview: React.FC<{ lang: Lang }> = ({ lang }) => {
 
 export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
   lang,
-  totalDownloads = 0,
   onTrackDownload,
 }) => {
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>('all');
@@ -565,11 +563,6 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                         ? '直接下载安装包 (.zip)'
                         : 'Download Package (.zip)'}
                   </span>
-                  {totalDownloads > 0 && (
-                    <span className="ml-0.5 px-2 py-0.5 rounded-full text-[11px] font-mono bg-white/15 dark:bg-black/10">
-                      {totalDownloads}
-                    </span>
-                  )}
                 </a>
               )}
 
