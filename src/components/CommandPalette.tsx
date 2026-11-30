@@ -99,6 +99,15 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         run: () => scrollToSection('projects'),
       },
       {
+        id: 'nav-roadmap',
+        group: 'nav',
+        label: lang === 'zh' ? '前往：需求共建与路线图' : 'Go to Public Roadmap',
+        hint: '#roadmap',
+        keywords: 'roadmap feedback suggestions 路线图 建议 反馈 规划 多店铺 直播大屏',
+        icon: <Compass className="w-4 h-4" />,
+        run: () => scrollToSection('roadmap'),
+      },
+      {
         id: 'nav-notes',
         group: 'nav',
         label: lang === 'zh' ? '前往：实战手记' : 'Go to Notes',

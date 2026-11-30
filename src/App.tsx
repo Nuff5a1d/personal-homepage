@@ -6,6 +6,7 @@ import { HeroBento } from './components/HeroBento';
 import { Navbar } from './components/Navbar';
 import { NotesSection } from './components/NotesSection';
 import { ProjectsSection } from './components/ProjectsSection';
+import { RoadmapSection } from './components/RoadmapSection';
 import { StatsModal } from './components/StatsModal';
 import { Toast } from './components/Toast';
 import { Lang, PROFILE, UI_TEXT } from './data/profile';
@@ -201,6 +202,7 @@ export default function App() {
           lang={lang}
           onTrackDownload={handleTrackDownload}
         />
+        <RoadmapSection lang={lang} />
         <NotesSection lang={lang} onCopy={handleCopy} />
         <ContactSection
           lang={lang}

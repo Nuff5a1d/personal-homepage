@@ -52,6 +52,20 @@ export interface GuestMessage {
   createdAt: string;
 }
 
+export type RoadmapStatus = 'in_progress' | 'planned' | 'shipped';
+
+export interface RoadmapItem {
+  id: string;
+  status: RoadmapStatus;
+  priority: 'P0' | 'P1' | 'P2';
+  source: LocalizedText;
+  fromCommunity?: boolean;
+  target: LocalizedText;
+  title: LocalizedText;
+  description: LocalizedText;
+  date: string;
+}
+
 /**
  * =====================================================================
  *  ★ 个人主页集中配置文件（替换你自己的昵称、项目、微信号、抖音链接都在这里）
@@ -452,6 +466,95 @@ export const PROFILE = {
     },
   ] as NoteItem[],
 
+  /** 用户反馈与功能迭代路线图（持续收集建议、逐条落地） */
+  roadmap: [
+    {
+      id: 'rm-multi-shop',
+      status: 'in_progress',
+      priority: 'P0',
+      source: { zh: '来自用户反馈 · 社区共建', en: 'Community Feedback' },
+      fromCommunity: true,
+      target: { zh: '全链路千川', en: 'Qianchuan Extension' },
+      title: {
+        zh: '多店铺聚合推送 & 单页总控台',
+        en: 'Multi-Shop Unified Push & Master Console',
+      },
+      description: {
+        zh: '支持自动识别/自定义店铺别名与配置一键导入导出，多店铺共用同一企微/飞书/钉钉群且自动带店名区分；同浏览器多标签页可在一页总控台平铺看全店核心数据与异常红灯。',
+        en: 'Auto-detected or custom shop aliases, 1-click config import/export, shop-tagged alerts to a single group webhook, plus a unified multi-tab console showing all shops side by side.',
+      },
+      date: '2026.11',
+    },
+    {
+      id: 'rm-live-screen-ai',
+      status: 'planned',
+      priority: 'P1',
+      source: { zh: '来自用户反馈 · 社区共建', en: 'Community Feedback' },
+      fromCommunity: true,
+      target: { zh: '全链路千川', en: 'Qianchuan Extension' },
+      title: {
+        zh: '直播大屏实时分析 & 双页联动 AI 诊断',
+        en: 'Live Dashboard Analysis & Dual-Tab AI Copilot',
+      },
+      description: {
+        zh: '免命令行、免 Chrome CDP 折腾，插件直读千川/罗盘直播大屏（在线人数、进房流速、GPM、停留与转化），并与千川投放页双页联动，定时由 AI 给出投手调预算与主播话术下一步动作。',
+        en: 'Zero-setup (no Chrome CDP needed): reads live-room dashboards (viewers, inflow velocity, GPM, retention) alongside ad plans so AI delivers actionable next-step tips for both media buyers and hosts.',
+      },
+      date: '2026.11',
+    },
+    {
+      id: 'rm-live-popup',
+      status: 'planned',
+      priority: 'P2',
+      source: { zh: '作者规划', en: 'Creator Roadmap' },
+      fromCommunity: false,
+      target: { zh: '全链路千川', en: 'Qianchuan Extension' },
+      title: {
+        zh: '直播中控台商品弹窗讲解辅助',
+        en: 'Live Console Product Popup Assistant',
+      },
+      description: {
+        zh: '结合直播间讲解节奏，支持中控台商品卡片定时弹窗与讲解状态辅助切换，减少场控高强度重复手动点击。',
+        en: 'Assists live-room operators with timed product card popups and explanation cues aligned with stream pacing.',
+      },
+      date: '2026.12',
+    },
+    {
+      id: 'rm-live-ai-reply',
+      status: 'planned',
+      priority: 'P2',
+      source: { zh: '作者规划', en: 'Creator Roadmap' },
+      fromCommunity: false,
+      target: { zh: '全链路千川', en: 'Qianchuan Extension' },
+      title: {
+        zh: '直播间 AI 公屏互动自动回复',
+        en: 'AI Live Chat Auto-Reply Assistant',
+      },
+      description: {
+        zh: '识别公屏高频尺码、材质、发货时效与活动疑问，按自定义商品知识库智能回复，帮主播接住每一波自然进房流量。',
+        en: 'Detects frequent sizing, shipping, and promo questions in live chat and replies using your custom product knowledge base.',
+      },
+      date: '2026.12',
+    },
+    {
+      id: 'rm-v134-shipped',
+      status: 'shipped',
+      priority: 'P0',
+      source: { zh: '已发布 · v1.3.4', en: 'Shipped · v1.3.4' },
+      fromCommunity: true,
+      target: { zh: '全链路千川', en: 'Qianchuan Extension' },
+      title: {
+        zh: '极简短行复盘 + 悬浮球拖拽 + 静默更新检测',
+        en: 'Crisp Short-Line Reports, Draggable Pill & Update Guard',
+      },
+      description: {
+        zh: '每 30 分钟内置/AI 极简短行复盘（含消耗流速、余额可撑时长、隐形下滑识别）、收起悬浮球自由拖拽防遮挡，以及自动静默检测新版本与跨目录配置保留。',
+        en: '30-min ultra-scannable AI/built-in summaries, freely draggable collapsed pill, silent auto-update alerts, and cross-folder config preservation.',
+      },
+      date: '2026.11',
+    },
+  ] as RoadmapItem[],
+
   /** 留言墙默认欢迎留言（访客提交的新留言会保存在本地并排在最前面） */
   initialMessages: [
     {
@@ -476,6 +579,7 @@ export const UI_TEXT = {
   nav: {
     overview: { zh: '概览', en: 'Overview' },
     projects: { zh: '作品', en: 'Projects' },
+    roadmap: { zh: '路线图', en: 'Roadmap' },
     notes: { zh: '手记', en: 'Notes' },
     contact: { zh: '联系 & 留言', en: 'Contact' },
   },

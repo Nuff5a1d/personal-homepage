@@ -47,13 +47,14 @@ export const Navbar: React.FC<NavbarProps> = ({
   const navItems = [
     { href: '#overview', label: UI_TEXT.nav.overview[lang] },
     { href: '#projects', label: UI_TEXT.nav.projects[lang] },
+    { href: '#roadmap', label: UI_TEXT.nav.roadmap[lang] },
     { href: '#notes', label: UI_TEXT.nav.notes[lang] },
     { href: '#contact', label: UI_TEXT.nav.contact[lang] },
   ];
 
   useEffect(() => {
     let rafId = 0;
-    const sectionIds = ['overview', 'projects', 'notes', 'contact'];
+    const sectionIds = ['overview', 'projects', 'roadmap', 'notes', 'contact'];
 
     const onScroll = () => {
       cancelAnimationFrame(rafId);
