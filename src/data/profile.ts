@@ -14,7 +14,7 @@ export interface ProjectItem {
   status: ProjectStatus;
   version: string;
   featured?: boolean;
-  visualType: 'roi' | 'music' | 'pipeline' | 'lab';
+  visualType: 'roi' | 'music' | 'pipeline' | 'lab' | 'miniprogram';
   title: LocalizedText;
   subtitle: LocalizedText;
   summary: LocalizedText;
@@ -23,10 +23,14 @@ export interface ProjectItem {
   tags: string[];
   linkLabel?: LocalizedText;
   linkUrl?: string;
+  copyActionText?: string;
+  copyActionLabel?: LocalizedText;
+  copyActionFeedback?: LocalizedText;
   downloadLabel?: LocalizedText;
   downloadUrl?: string;
   downloadFileName?: string;
   installSteps?: LocalizedText[];
+  installTitle?: LocalizedText;
   secondaryLabel?: LocalizedText;
   secondaryUrl?: string;
 }
@@ -159,8 +163,8 @@ export const PROFILE = {
   skills: [
     { label: { zh: '故障浪漫', en: 'Glitch Romance' }, level: '' },
     { label: { zh: '全链路千川插件', en: 'Qianchuan Extension' }, level: '' },
+    { label: { zh: '微信小程序', en: 'WeChat Mini Program' }, level: '' },
     { label: { zh: '用代码画 MV', en: 'Code-Drawn MV' }, level: '' },
-    { label: { zh: '电商自动化', en: 'Automation' }, level: '' },
   ],
 
   /** 联系方式与社媒账号（一键复制 + 扫码卡片） */
@@ -256,6 +260,71 @@ export const PROFILE = {
       ],
       linkLabel: { zh: '前往 GitHub 查看源码', en: 'View on GitHub' },
       linkUrl: 'https://github.com/Nuff5a1d/Kamisama-Qianchuan',
+    },
+    {
+      id: 'daqian-saving-miniprogram',
+      category: 'tool',
+      status: 'live',
+      version: 'v1.0.3',
+      featured: true,
+      visualType: 'miniprogram',
+      title: {
+        zh: '大千世界省钱卡',
+        en: 'Daqian Saving Card',
+      },
+      subtitle: {
+        zh: '美团外卖/闪购领券 + 干饭神器三合一 · 微信小程序',
+        en: 'Food & Delivery Coupons + Daily Meal Picker · WeChat Mini Program',
+      },
+      summary: {
+        zh: '原生零依赖微信小程序，支持手机与电脑微信双端秒开。聚合 6 大美团外卖/神券包/到店团购/闪购商超红包，一键直跳美团官方领券；更内置「今天吃什么」摇一摇大转盘（可甩给好友定生死）、满减凑单/AA 计算器与热量估算。',
+        en: 'Zero-bloat native WeChat Mini Program for mobile & desktop. Aggregates 6 official Meituan delivery/mart/dining coupon hubs alongside a shake-to-spin meal wheel, split-bill & promo calculator, and calorie tracker.',
+      },
+      story: {
+        zh: '每天点外卖前总要纠结“吃什么”和“有没有大额红包”，索性自己做了一个干净好用的微信小程序：不塞花里胡哨的广告，3 秒顺手领完主力神券，顺带转个盘、算个满减 AA，自己和身边朋友天天都在用。',
+        en: 'Built to solve the two universal lunch dilemmas: “what should we eat?” and “where are the best coupons?”. Clean, fast, ad-free, and genuinely useful every single day.',
+      },
+      highlights: [
+        {
+          zh: '6 大官方神券聚合：美团外卖天天神券、赏金红包、9.9 抢 360 元神券包、到店 1 折团购、闪购与商超专场，支持连点顺手全领',
+          en: '6 curated official Meituan hubs (daily delivery, bonus red envelopes, 360-yuan bundle, dining deals & instant mart)',
+        },
+        {
+          zh: '「今天吃什么」幸运大转盘：支持口味偏好组合、自定义私藏菜、摇一摇震动开转，还能把整盘菜单直接「甩给好友定生死」',
+          en: 'Interactive “What to Eat” wheel with flavor filters, custom dishes, shake-to-spin, and friend-challenge sharing',
+        },
+        {
+          zh: '实用干饭三合一：内置外卖满减凑单 & 多人拼单 AA 计算器，以及菜品预估热量速记',
+          en: 'All-in-one dining toolkit: promo threshold & group AA split calculator plus quick meal calorie logging',
+        },
+        {
+          zh: '原生轻量秒开，支持每日领券打卡与远程热更新活动，微信搜「大千世界省钱卡」即可使用',
+          en: 'Instant native startup with daily check-in tracking and remote hot-updatable deals — search “大千世界省钱卡” in WeChat',
+        },
+      ],
+      tags: ['微信小程序', '美团神券', '今天吃什么转盘', 'AA 凑单'],
+      installTitle: {
+        zh: '微信快速体验（2 步）',
+        en: 'How to Open in WeChat (2 Steps)',
+      },
+      installSteps: [
+        {
+          zh: '点击下方「复制小程序名称」，打开微信顶部搜索框粘贴并搜索「大千世界省钱卡」。',
+          en: 'Click "Copy Mini Program Name" below and paste "大千世界省钱卡" into WeChat search.',
+        },
+        {
+          zh: '进入后点右上角「··· → 添加到我的小程序」，每天点外卖前 3 秒顺手领红包、转盘选干饭。',
+          en: 'Pin it to "My Mini Programs" for 3-second daily coupon claiming and meal spinning.',
+        },
+      ],
+      copyActionText: '大千世界省钱卡',
+      copyActionLabel: { zh: '复制小程序名去微信搜', en: 'Copy Name for WeChat' },
+      copyActionFeedback: {
+        zh: '已复制「大千世界省钱卡」，打开微信顶部搜索即可进入',
+        en: 'Copied "大千世界省钱卡" — paste into WeChat search!',
+      },
+      linkLabel: { zh: '加微信领体验码 / 交流', en: 'Contact on WeChat' },
+      linkUrl: '#contact',
     },
     {
       id: 'ai-music-mv',
@@ -602,7 +671,7 @@ export const UI_TEXT = {
     },
     filters: {
       all: { zh: '全部作品', en: 'All' },
-      tool: { zh: '效率插件', en: 'Extensions' },
+      tool: { zh: '实用工具', en: 'Tools & Apps' },
       creative: { zh: '用代码画 MV', en: 'Code MV' },
       automation: { zh: '电商自动化', en: 'Automation' },
     },

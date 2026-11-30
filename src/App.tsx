@@ -201,6 +201,7 @@ export default function App() {
         <ProjectsSection
           lang={lang}
           onTrackDownload={handleTrackDownload}
+          onCopy={handleCopy}
         />
         <RoadmapSection lang={lang} />
         <NotesSection lang={lang} onCopy={handleCopy} />

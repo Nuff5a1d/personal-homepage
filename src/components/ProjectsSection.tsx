@@ -4,12 +4,14 @@ import {
   ArrowUpRight,
   BellRing,
   Check,
+  Copy,
   Disc3,
   Download,
   Pause,
   Play,
   Sparkles,
   Terminal,
+  Ticket,
   Workflow,
   X,
 } from 'lucide-react';
@@ -27,6 +29,7 @@ import { Reveal } from './Reveal';
 interface ProjectsSectionProps {
   lang: Lang;
   onTrackDownload?: (version: string) => void;
+  onCopy?: (text: string, feedback: string) => void;
 }
 
 const ROI_STREAM = [4.56, 4.63, 4.59, 4.68, 4.64, 4.74, 4.67, 4.81, 4.72, 4.86, 4.79, 4.91];
@@ -324,9 +327,87 @@ const IdeaLabMiniPreview: React.FC<{ lang: Lang }> = ({ lang }) => {
   );
 };
 
+const COUPON_PICKS = {
+  zh: [
+    { food: '黄焖鸡米饭', deal: '外卖大额神券' },
+    { food: '脆皮烤鸭拌饭', deal: '9.9抢360券包' },
+    { food: '生椰拿铁 + 贝果', deal: '到店团购 1 折起' },
+    { food: '麻辣香锅加肥牛', deal: '闪购商超红包' },
+  ],
+  en: [
+    { food: 'Braised Chicken', deal: 'Daily Delivery' },
+    { food: 'Roast Duck Bowl', deal: '360 Coupon Pack' },
+    { food: 'Coconut Latte', deal: 'Dining 90% Off' },
+    { food: 'Spicy Pot', deal: 'Instant Mart' },
+  ],
+};
+
+const MiniProgramPreview: React.FC<{ lang: Lang }> = ({ lang }) => {
+  const [pickIdx, setPickIdx] = useState(0);
+  const [spinning, setSpinning] = useState(false);
+  const picks = COUPON_PICKS[lang];
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setPickIdx((prev) => (prev + 1) % picks.length);
+    }, 2600);
+    return () => clearInterval(timer);
+  }, [picks.length]);
+
+  const handleQuickSpin = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (spinning) return;
+    setSpinning(true);
+    setPickIdx((prev) => (prev + 1 + Math.floor(Math.random() * (picks.length - 1))) % picks.length);
+    window.setTimeout(() => setSpinning(false), 360);
+  };
+
+  const current = picks[pickIdx];
+
+  return (
+    <div className="mt-5 p-4 rounded-2xl bg-gradient-to-br from-[#1f1708] via-[#171412] to-[#121215] text-white border border-amber-400/20 shadow-inner">
+      <div className="flex items-center justify-between text-[11px] text-amber-200/80 mb-2.5">
+        <span className="inline-flex items-center gap-1.5 font-medium text-amber-300">
+          <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
+          {lang === 'zh' ? '微信小程序 · 领券 & 干饭' : 'WeChat Mini Program'}
+        </span>
+        <button
+          type="button"
+          onClick={handleQuickSpin}
+          className="px-2 py-0.5 rounded-full text-[10px] font-medium bg-amber-400/15 hover:bg-amber-400/25 text-amber-200 border border-amber-400/25 transition-colors"
+          title={lang === 'zh' ? '试抽今天吃什么' : 'Spin meal'}
+        >
+          {spinning ? '...' : lang === 'zh' ? '转一下' : 'Spin'}
+        </button>
+      </div>
+
+      <div className="flex items-center justify-between gap-2">
+        <div className="min-w-0">
+          <div className="text-[10px] text-zinc-400">
+            {lang === 'zh' ? '今天吃什么 · 随机抽签' : 'Meal Wheel'}
+          </div>
+          <div className="text-sm font-semibold text-white truncate mt-0.5">
+            {current.food}
+          </div>
+        </div>
+        <span className="px-2.5 py-1 rounded-xl text-[11px] font-medium bg-gradient-to-r from-amber-400 to-orange-500 text-zinc-950 shrink-0 shadow-sm">
+          {current.deal}
+        </span>
+      </div>
+
+      <div className="mt-3 pt-2.5 border-t border-white/[0.08] flex items-center justify-between text-[10px] text-zinc-400">
+        <span className="truncate">
+          {lang === 'zh' ? '6 大美团神券 · 摇一摇转盘 · AA 凑单' : '6 Meituan Deals · Meal Wheel · AA Split'}
+        </span>
+      </div>
+    </div>
+  );
+};
+
 export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
   lang,
   onTrackDownload,
+  onCopy,
 }) => {
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>('all');
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
@@ -350,6 +431,8 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
     switch (visualType) {
       case 'roi':
         return <Activity className="w-5 h-5 text-[#0071E3] dark:text-[#2997FF]" />;
+      case 'miniprogram':
+        return <Ticket className="w-5 h-5 text-amber-500 dark:text-amber-400" />;
       case 'music':
         return <Play className="w-5 h-5 text-fuchsia-500 dark:text-fuchsia-400" />;
       case 'pipeline':
@@ -435,6 +518,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
 
                 {/* Embedded dynamic micro previews */}
                 {project.visualType === 'roi' && <RoiMiniPreview lang={lang} />}
+                {project.visualType === 'miniprogram' && <MiniProgramPreview lang={lang} />}
                 {project.visualType === 'music' && <MusicMiniPreview lang={lang} />}
                 {project.visualType === 'pipeline' && <PipelineMiniPreview lang={lang} />}
                 {project.visualType === 'lab' && <IdeaLabMiniPreview lang={lang} />}
@@ -450,6 +534,11 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                     <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">
                       <Download className="w-2.5 h-2.5" />
                       {lang === 'zh' ? '直链下载' : 'Direct ZIP'}
+                    </span>
+                  )}
+                  {project.visualType === 'miniprogram' && (
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-amber-500/12 text-amber-700 dark:text-amber-300 border border-amber-500/20">
+                      {lang === 'zh' ? '微信小程序' : 'Mini Program'}
                     </span>
                   )}
                 </div>
@@ -535,7 +624,11 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
             {selectedProject.installSteps && selectedProject.installSteps.length > 0 && (
               <div className="mt-6 p-4 rounded-2xl bg-emerald-500/[0.06] dark:bg-emerald-500/[0.08] border border-emerald-500/15">
                 <div className="text-xs font-semibold tracking-wider text-emerald-700 dark:text-emerald-300 mb-2">
-                  {lang === 'zh' ? '免 GitHub 快速安装（3 步）' : 'Quick Install (No GitHub Needed)'}
+                  {selectedProject.installTitle
+                    ? selectedProject.installTitle[lang]
+                    : lang === 'zh'
+                      ? '免 GitHub 快速安装（3 步）'
+                      : 'Quick Install (No GitHub Needed)'}
                 </div>
                 <ol className="space-y-1.5 text-xs sm:text-[13px] text-zinc-700 dark:text-zinc-300 list-decimal list-inside">
                   {selectedProject.installSteps.map((step, i) => (
@@ -548,6 +641,30 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
             )}
 
             <div className="mt-7 pt-5 border-t border-black/[0.06] dark:border-white/[0.08] flex flex-wrap items-center justify-end gap-3">
+              {selectedProject.copyActionText && onCopy && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    onCopy(
+                      selectedProject.copyActionText!,
+                      selectedProject.copyActionFeedback
+                        ? selectedProject.copyActionFeedback[lang]
+                        : selectedProject.copyActionText!
+                    )
+                  }
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium bg-[#1D1D1F] dark:bg-white text-white dark:text-[#1D1D1F] hover:opacity-90 active:scale-[0.98] transition-all shadow-sm"
+                >
+                  <Copy className="w-4 h-4" />
+                  <span>
+                    {selectedProject.copyActionLabel
+                      ? selectedProject.copyActionLabel[lang]
+                      : lang === 'zh'
+                        ? '复制名称'
+                        : 'Copy Name'}
+                  </span>
+                </button>
+              )}
+
               {selectedProject.downloadUrl && (
                 <a
                   href={selectedProject.downloadUrl}
