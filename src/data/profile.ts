@@ -29,6 +29,10 @@ export interface ProjectItem {
   downloadLabel?: LocalizedText;
   downloadUrl?: string;
   downloadFileName?: string;
+  videoUrl?: string;
+  videoPoster?: string;
+  videoTitle?: LocalizedText;
+  videoDuration?: string;
   installSteps?: LocalizedText[];
   installTitle?: LocalizedText;
   secondaryLabel?: LocalizedText;
@@ -244,6 +248,13 @@ export const PROFILE = {
       downloadLabel: { zh: '直接下载安装包 (v1.3.4)', en: 'Download ZIP (v1.3.4)' },
       downloadUrl: './downloads/Kamisama-Qianchuan-v1.3.4.zip',
       downloadFileName: 'Kamisama-Qianchuan-v1.3.4.zip',
+      videoUrl: './20261201_v134_tutorial/Kamisama_Tutorial_v134_web.mp4',
+      videoPoster: './20261201_v134_tutorial/poster.webp',
+      videoTitle: {
+        zh: '1 分钟安装配置保姆教程（v1.3.4）',
+        en: '1-Min Install & Setup Walkthrough (v1.3.4)',
+      },
+      videoDuration: '01:45',
       installSteps: [
         {
           zh: '点击下方「直接下载安装包」获取 Kamisama-Qianchuan-v1.3.4.zip，双击解压出文件夹（老版本直接覆盖原目录重载即可保留配置）。',

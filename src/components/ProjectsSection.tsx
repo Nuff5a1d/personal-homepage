@@ -411,6 +411,12 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
 }) => {
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>('all');
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const [inlineVideoPlaying, setInlineVideoPlaying] = useState(false);
+
+  const tutorialProject = useMemo(
+    () => PROFILE.projects.find((p) => Boolean(p.videoUrl)),
+    []
+  );
 
   const closeProject = useCallback(() => setSelectedProject(null), []);
   useModalEffect(Boolean(selectedProject), closeProject);
@@ -552,6 +558,148 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
         ))}
       </div>
 
+      {/* Featured Video Tutorial Showcase Card */}
+      {tutorialProject && tutorialProject.videoUrl && (
+        <Reveal delayMs={120} className="mt-5 lg:mt-6">
+          <BentoCard className="p-5 sm:p-6 lg:p-7">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+              {/* Left 16:9 Video Player (7 cols) */}
+              <div className="lg:col-span-7 relative rounded-2xl overflow-hidden bg-zinc-950 border border-black/10 dark:border-white/10 shadow-xl aspect-video group/video">
+                {inlineVideoPlaying ? (
+                  <video
+                    src={tutorialProject.videoUrl}
+                    poster={tutorialProject.videoPoster}
+                    controls
+                    autoPlay
+                    playsInline
+                    preload="metadata"
+                    className="w-full h-full object-contain bg-black"
+                  />
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setInlineVideoPlaying(true)}
+                    className="relative w-full h-full block text-left focus:outline-none"
+                    aria-label={
+                      tutorialProject.videoTitle?.[lang] ||
+                      (lang === 'zh' ? '播放安装配置视频教程' : 'Play setup video tutorial')
+                    }
+                  >
+                    <img
+                      src={tutorialProject.videoPoster}
+                      alt={tutorialProject.videoTitle?.[lang] || 'Tutorial preview'}
+                      className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover/video:scale-[1.02]"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/15 to-transparent" />
+
+                    {/* Center Apple Frosted Play Button */}
+                    <span className="absolute inset-0 flex items-center justify-center">
+                      <span className="w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-full bg-white/90 dark:bg-white/90 text-[#1D1D1F] shadow-[0_12px_40px_rgba(0,0,0,0.45)] flex items-center justify-center transition-transform duration-300 group-hover/video:scale-110 active:scale-95">
+                        <Play className="w-7 h-7 fill-current ml-1" />
+                      </span>
+                    </span>
+
+                    {/* Bottom overlay pill */}
+                    <span className="absolute left-3.5 bottom-3.5 sm:left-4 sm:bottom-4 inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-black/60 text-white backdrop-blur-xl border border-white/15">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                      <span>{lang === 'zh' ? '1080p 高清 · 点击播放' : '1080p Direct Play'}</span>
+                      {tutorialProject.videoDuration && (
+                        <span className="font-mono text-white/75">{tutorialProject.videoDuration}</span>
+                      )}
+                    </span>
+                  </button>
+                )}
+              </div>
+
+              {/* Right Editorial Guide Info (5 cols) */}
+              <div className="lg:col-span-5 flex flex-col justify-between gap-5">
+                <div>
+                  <div className="flex flex-wrap items-center gap-2 mb-3">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-[#0071E3]/10 dark:bg-[#2997FF]/15 text-[#0071E3] dark:text-[#2997FF] border border-[#0071E3]/15 dark:border-[#2997FF]/20">
+                      <Play className="w-3 h-3 fill-current" />
+                      {lang === 'zh' ? '保姆级视频教程' : 'Video Walkthrough'}
+                    </span>
+                    <span className="text-xs font-mono text-zinc-400 dark:text-zinc-500">
+                      {tutorialProject.version} · {tutorialProject.videoDuration || '01:45'}
+                    </span>
+                  </div>
+
+                  <h3 className="text-xl sm:text-2xl font-semibold tracking-tight text-[#1D1D1F] dark:text-white">
+                    {tutorialProject.videoTitle?.[lang] ||
+                      (lang === 'zh' ? '1 分钟安装配置保姆教程' : '1-Min Install & Setup Tutorial')}
+                  </h3>
+                  <p className="text-sm leading-relaxed text-zinc-500 dark:text-zinc-400 mt-2.5">
+                    {lang === 'zh'
+                      ? '很多群友问「全链路千川 v1.3.4」怎么装、参数怎么配——录了一条 1 分多钟从零跑通的实操演示，站内免登录直接看 1080p 高清版。'
+                      : 'A crisp step-by-step 1080p walkthrough covering unzipping, Chrome Developer Mode, live monitoring setup, and 5-channel alerts.'}
+                  </p>
+
+                  {/* 4-Step Chapter Pills */}
+                  <div className="grid grid-cols-2 gap-2 mt-4">
+                    {(lang === 'zh'
+                      ? [
+                          { step: '01', label: '解压安装包' },
+                          { step: '02', label: '开启开发者模式' },
+                          { step: '03', label: '参数配置并开跑' },
+                          { step: '04', label: '手机推送 & AI' },
+                        ]
+                      : [
+                          { step: '01', label: 'Unzip Package' },
+                          { step: '02', label: 'Developer Mode' },
+                          { step: '03', label: 'Configure & Run' },
+                          { step: '04', label: 'Push & AI Sync' },
+                        ]
+                    ).map((ch) => (
+                      <div
+                        key={ch.step}
+                        className="flex items-center gap-2 px-3 py-2 rounded-xl bg-black/[0.03] dark:bg-white/[0.04] border border-black/[0.04] dark:border-white/[0.06] text-xs"
+                      >
+                        <span className="font-mono text-[10px] font-semibold text-[#0071E3] dark:text-[#2997FF]">
+                          {ch.step}
+                        </span>
+                        <span className="text-zinc-700 dark:text-zinc-200 truncate">{ch.label}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Action Row */}
+                <div className="flex flex-wrap items-center gap-3 pt-1">
+                  {!inlineVideoPlaying && (
+                    <button
+                      type="button"
+                      onClick={() => setInlineVideoPlaying(true)}
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium bg-[#0071E3] hover:bg-[#0077ED] text-white active:scale-[0.98] transition-all shadow-sm"
+                    >
+                      <Play className="w-3.5 h-3.5 fill-current" />
+                      <span>{lang === 'zh' ? '立即观看教程' : 'Watch Now'}</span>
+                    </button>
+                  )}
+
+                  {tutorialProject.downloadUrl && (
+                    <a
+                      href={tutorialProject.downloadUrl}
+                      download={tutorialProject.downloadFileName || true}
+                      onClick={() => onTrackDownload?.(tutorialProject.version)}
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium bg-[#1D1D1F] dark:bg-white text-white dark:text-[#1D1D1F] hover:opacity-90 active:scale-[0.98] transition-all shadow-sm"
+                    >
+                      <Download className="w-4 h-4" />
+                      <span>
+                        {tutorialProject.downloadLabel
+                          ? tutorialProject.downloadLabel[lang]
+                          : lang === 'zh'
+                            ? '直接下载安装包'
+                            : 'Download ZIP'}
+                      </span>
+                    </a>
+                  )}
+                </div>
+              </div>
+            </div>
+          </BentoCard>
+        </Reveal>
+      )}
+
       {/* Apple Frosted Glass Project Detail Modal */}
       {selectedProject && (
         <div
@@ -620,6 +768,33 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                 ))}
               </ul>
             </div>
+
+            {selectedProject.videoUrl && (
+              <div className="mt-6">
+                <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2.5">
+                  <span>
+                    {selectedProject.videoTitle
+                      ? selectedProject.videoTitle[lang]
+                      : lang === 'zh'
+                        ? '视频教程演示'
+                        : 'Video Walkthrough'}
+                  </span>
+                  {selectedProject.videoDuration && (
+                    <span className="font-mono text-zinc-400">{selectedProject.videoDuration}</span>
+                  )}
+                </div>
+                <div className="rounded-2xl overflow-hidden bg-black border border-black/10 dark:border-white/10 aspect-video shadow-lg">
+                  <video
+                    src={selectedProject.videoUrl}
+                    poster={selectedProject.videoPoster}
+                    controls
+                    playsInline
+                    preload="none"
+                    className="w-full h-full object-contain"
+                  />
+                </div>
+              </div>
+            )}
 
             {selectedProject.installSteps && selectedProject.installSteps.length > 0 && (
               <div className="mt-6 p-4 rounded-2xl bg-emerald-500/[0.06] dark:bg-emerald-500/[0.08] border border-emerald-500/15">
