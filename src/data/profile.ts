@@ -207,7 +207,7 @@ export const PROFILE = {
       id: 'qianchuan-roi-monitor',
       category: 'tool',
       status: 'live',
-      version: 'v1.3.4',
+      version: 'v1.3.5',
       featured: true,
       visualType: 'roi',
       title: {
@@ -215,50 +215,50 @@ export const PROFILE = {
         en: 'Kamisama · Qianchuan Monitor',
       },
       subtitle: {
-        zh: 'ROI / 消耗 / 余额 / 预算撞墙与灰保过保监控 · Chrome 插件',
-        en: 'ROI, Spend, Balance, Budget Cap & Protection Guard · Chrome Extension',
+        zh: '商品卡 / 直播全域 / 品牌投放 ROI·CPM·CTR 与余额预算监控 · Chrome 插件',
+        en: 'Goods, Live & Brand Ads ROI, CPM/CTR, Balance & Budget Guard · Chrome Extension',
       },
       summary: {
-        zh: '全链路千川 Chrome 扩展（v1.3.4）。秒级盯盘 ROI、消耗、账户可用余额、预算撞墙与灰保过保；支持单类告警冷却合并、30 分钟极简短行 AI/内置复盘（含流速/余额可撑时长/隐形下滑识别）、悬浮球自由拖动与五大渠道手机实时推送。',
-        en: 'Full-funnel Qianchuan Chrome extension (v1.3.4). Tracks ROI, spend, account balance, budget caps & protection status with per-type cooldown merging, crisp 30-min AI/built-in summaries, draggable floating pill, and 5-channel mobile alerts.',
+        zh: '全链路千川 Chrome 扩展（v1.3.5）。全面覆盖商品卡、直播全域/调控与品牌投放（品牌竞价人群种草/店铺引流/直播加热 + 品牌合约预定单）；秒级盯盘 ROI、CPM/CTR、消耗、可用余额、预算撞墙与灰保过保，内置 30 分钟极简短行 AI/规则复盘与五大渠道手机实时推送。',
+        en: 'Full-funnel Qianchuan Chrome extension (v1.3.5). Covers Goods, Live & Brand Ads (Brand Bid & Brand Contract) with real-time ROI, CPM/CTR, spend, balance, budget-cap & protection guards, 30-min AI/built-in summaries, and 5-channel mobile alerts.',
       },
       story: {
-        zh: '最初只是不想再为盯盘耗尽精力，用 AI 一边拆解千川复杂的双表 DOM 与虚拟滚动结构，一边从 v1.0 迭代到 v1.3.4。把真实投流踩过的坑——目标 ROI 干扰列、预算撞墙、灰保过保、余额预警、异常冷却合并、页面静默卡死——全部写成了稳定可靠的防守机制。',
-        en: 'Born from the frustration of manually watching ad spend. Iterated rapidly with AI to v1.3.4, solving split DOM headers, budget-cap alerts, balance warnings, cooldown merging, virtual scrolling, and silent page freezes.',
+        zh: '最初只是不想再为盯盘耗尽精力，用 AI 一边拆解千川复杂的双表 DOM 与虚拟滚动结构，一边从 v1.0 迭代到 v1.3.5。现已完整打通商品卡、直播全域/调控与品牌投放（品牌竞价 & 品牌合约），把真实投流踩过的坑——目标 ROI 干扰列、福利余额干扰、组预算误读、窄屏面板溢出、异常冷却合并——全部写成了稳定可靠的防守机制。',
+        en: 'Born from the frustration of manually watching ad spend. Iterated rapidly with AI to v1.3.5 across Goods, Live & Brand Ads, solving split DOM headers, brand CPM/CTR tracking, budget-cap alerts, balance warnings, viewport clamping, and silent page freezes.',
       },
       highlights: [
         {
-          zh: '全维度日常盯盘：ROI、消耗、账户可用余额预警、预算撞墙与灰保过保，异常计划四色标色并支持一键定位',
-          en: 'Full live dashboard: ROI, spend, low-balance warning, budget caps & protection status with 4-color row highlights',
+          zh: '全链路场景覆盖：同时支持千川商品卡、直播全域/调控、品牌竞价（人群种草/店铺引流/直播加热）与品牌合约预定单',
+          en: 'Full scenario coverage: Goods, Live Uni-Prom/Control, Brand Bid (Seeding/Store/Live Heat) & Brand Contract orders',
         },
         {
-          zh: '单类异常独立冷却与批量合并推送，彻底告别告警刷屏；支持默认日常盯盘视图与自动拉齐列表数据',
-          en: 'Per-type alert cooldowns & batch merging to eliminate notification spam, with clean default dashboard view',
+          zh: '全维度预警防线：ROI、品牌 CPM/CTR 效率预警、账户可用余额（自动避开福利金）、预算撞墙与灰保过保，异常四色标色一键定位',
+          en: 'Full-dimension guards: ROI, Brand CPM/CTR, cash balance (excluding bonus credit), budget caps & protection status',
         },
         {
           zh: '每 30 分钟自动输出投流复盘总结：免接接口内置规则即可理清大盘，也可接入 DeepSeek / 豆包 / 智谱 / 通义生成精细调优建议',
           en: 'Auto 30-min summary reports via built-in rules (zero API needed) or optional DeepSeek / Doubao / Zhipu / Qwen AI',
         },
         {
-          zh: '纯本地运行开源免费，支持企业微信 / 个人微信 (PushPlus) / Bark / 飞书 / 钉钉五大渠道手机实时触达',
-          en: '100% local & open-source with 5-channel mobile push (WeCom / PushPlus / Bark / Feishu / DingTalk)',
+          zh: '纯本地运行开源免费，窄屏不溢出防闪烁，支持企业微信 / 个人微信 (PushPlus) / Bark / 飞书 / 钉钉五大渠道手机实时触达',
+          en: '100% local & open-source with viewport-clamped UI and 5-channel mobile push (WeCom / PushPlus / Bark / Feishu / DingTalk)',
         },
       ],
-      tags: ['Chrome MV3', '免 GitHub 直下', 'AI 复盘', '五通道告警'],
-      downloadLabel: { zh: '直接下载安装包 (v1.3.4)', en: 'Download ZIP (v1.3.4)' },
-      downloadUrl: './downloads/Kamisama-Qianchuan-v1.3.4.zip',
-      downloadFileName: 'Kamisama-Qianchuan-v1.3.4.zip',
+      tags: ['Chrome MV3', '品牌投放支持', 'AI 复盘', '五通道告警'],
+      downloadLabel: { zh: '直接下载安装包 (v1.3.5)', en: 'Download ZIP (v1.3.5)' },
+      downloadUrl: './downloads/Kamisama-Qianchuan-v1.3.5.zip',
+      downloadFileName: 'Kamisama-Qianchuan-v1.3.5.zip',
       videoUrl: './20261201_v134_tutorial/Kamisama_Tutorial_v134_web.mp4',
       videoPoster: './20261201_v134_tutorial/poster.webp',
       videoTitle: {
-        zh: '1 分钟安装配置保姆教程（v1.3.4）',
-        en: '1-Min Install & Setup Walkthrough (v1.3.4)',
+        zh: '1 分钟安装配置保姆教程（通用）',
+        en: '1-Min Install & Setup Walkthrough',
       },
       videoDuration: '01:45',
       installSteps: [
         {
-          zh: '点击下方「直接下载安装包」获取 Kamisama-Qianchuan-v1.3.4.zip，双击解压出文件夹（老版本直接覆盖原目录重载即可保留配置）。',
-          en: 'Click "Download ZIP" below and unzip Kamisama-Qianchuan-v1.3.4.zip into a folder (overwrite existing folder to keep settings).',
+          zh: '点击下方「直接下载安装包」获取 Kamisama-Qianchuan-v1.3.5.zip，双击解压出文件夹（老版本直接覆盖原目录重载即可保留配置）。',
+          en: 'Click "Download ZIP" below and unzip Kamisama-Qianchuan-v1.3.5.zip into a folder (overwrite existing folder to keep settings).',
         },
         {
           zh: '在 Chrome 地址栏输入 chrome://extensions（Edge 输入 edge://extensions），打开右上角「开发者模式」。',
@@ -436,8 +436,8 @@ export const PROFILE = {
         en: 'Why naive DOM scripts break on modern ad dashboards — lessons from handling virtual tables, split headers, and SPA route switching.',
       },
       shareCopy: {
-        zh: '刚把「Kamisama 全链路千川监控插件」升级到 v1.3.4，主页里可以直接下载体验。',
-        en: 'Just shipped v1.3.4 of Kamisama Qianchuan Monitor — available for direct download on my homepage.',
+        zh: '刚把「Kamisama 全链路千川监控插件」升级到 v1.3.5（新增品牌投放全场景监控），主页里可以直接下载体验。',
+        en: 'Just shipped v1.3.5 of Kamisama Qianchuan Monitor with full Brand Ads support — available for direct download on my homepage.',
       },
       paragraphs: [
         {
@@ -613,6 +613,23 @@ export const PROFILE = {
       description: {
         zh: '识别公屏高频尺码、材质、发货时效与活动疑问，按自定义商品知识库智能回复，帮主播接住每一波自然进房流量。',
         en: 'Detects frequent sizing, shipping, and promo questions in live chat and replies using your custom product knowledge base.',
+      },
+      date: '2026.12',
+    },
+    {
+      id: 'rm-v135-shipped',
+      status: 'shipped',
+      priority: 'P0',
+      source: { zh: '已发布 · v1.3.5', en: 'Shipped · v1.3.5' },
+      fromCommunity: true,
+      target: { zh: '全链路千川', en: 'Qianchuan Extension' },
+      title: {
+        zh: '品牌投放全场景监控（品牌竞价 + 品牌合约）+ 窄屏防溢出',
+        en: 'Full Brand Ads Support (Brand Bid & Contract) + Viewport Clamp Fix',
+      },
+      description: {
+        zh: '新增千川品牌竞价（人群种草/店铺引流/直播加热）与品牌合约预定单监控，支持展示/点击/CTR/CPM 实时指标条与 CPM/CTR 阈值预警、品牌余额精准识别，同时修复窄屏横屏面板溢出及仅整体 ROI 3秒闪烁。',
+        en: 'Added Qianchuan Brand Bid & Brand Contract monitoring with live Impressions/Clicks/CTR/CPM strip, CPM/CTR alerts, cash balance parsing, plus narrow-viewport clamping and single-ROI anti-flicker fixes.',
       },
       date: '2026.12',
     },
