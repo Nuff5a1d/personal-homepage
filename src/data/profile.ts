@@ -6,7 +6,7 @@ export interface LocalizedText {
 }
 
 export type ProjectCategory = 'all' | 'tool' | 'creative' | 'automation';
-export type ProjectStatus = 'live' | 'building' | 'exploring';
+export type ProjectStatus = 'live' | 'reviewing' | 'building' | 'exploring';
 
 export interface ProjectItem {
   id: string;
@@ -207,7 +207,7 @@ export const PROFILE = {
       id: 'qianchuan-roi-monitor',
       category: 'tool',
       status: 'live',
-      version: 'v1.3.5',
+      version: 'v1.4.0',
       featured: true,
       visualType: 'roi',
       title: {
@@ -215,39 +215,39 @@ export const PROFILE = {
         en: 'Kamisama · Qianchuan Monitor',
       },
       subtitle: {
-        zh: '商品卡 / 直播全域 / 品牌投放 ROI·CPM·CTR 与余额预算监控 · Chrome 插件',
-        en: 'Goods, Live & Brand Ads ROI, CPM/CTR, Balance & Budget Guard · Chrome Extension',
+        zh: '千川全域/品牌投流监控 + 抖店/百应直播中控弹讲解与AI回评 · Chrome 插件',
+        en: 'Qianchuan ROI/Brand Guard + Douyin/Buyin Live Popup & AI Auto-Reply · Chrome Extension',
       },
       summary: {
-        zh: '全链路千川 Chrome 扩展（v1.3.5）。全面覆盖商品卡、直播全域/调控与品牌投放（品牌竞价人群种草/店铺引流/直播加热 + 品牌合约预定单）；秒级盯盘 ROI、CPM/CTR、消耗、可用余额、预算撞墙与灰保过保，内置 30 分钟极简短行 AI/规则复盘与五大渠道手机实时推送。',
-        en: 'Full-funnel Qianchuan Chrome extension (v1.3.5). Covers Goods, Live & Brand Ads (Brand Bid & Brand Contract) with real-time ROI, CPM/CTR, spend, balance, budget-cap & protection guards, 30-min AI/built-in summaries, and 5-channel mobile alerts.',
+        zh: '全链路千川 Chrome 扩展（v1.4.0）。千川端覆盖商品卡、直播全域/调控与品牌投放（品牌竞价 + 品牌合约）秒级监控与 AI 复盘；v1.4.0 重磅新增抖店 / 巨量百应直播中控助手：拟人 DOM / API 极速双引擎弹讲解、行内循环弹、快捷键切品、自动场控发言、公屏关键词/AI 自动回评、防挂机保活与千川跨页实时联动。',
+        en: 'Full-funnel Qianchuan Chrome extension (v1.4.0). Covers Goods, Live & Brand Ads ROI/CPM/CTR monitoring plus a brand-new 100% local Douyin/Buyin Live Control assistant: dual-engine (DOM/API) auto-popup, inline loop buttons, shortcuts, auto-comments, keyword/AI auto-reply, keep-alive, and live Qianchuan cross-tab alerts.',
       },
       story: {
-        zh: '最初只是不想再为盯盘耗尽精力，用 AI 一边拆解千川复杂的双表 DOM 与虚拟滚动结构，一边从 v1.0 迭代到 v1.3.5。现已完整打通商品卡、直播全域/调控与品牌投放（品牌竞价 & 品牌合约），把真实投流踩过的坑——目标 ROI 干扰列、福利余额干扰、组预算误读、窄屏面板溢出、异常冷却合并——全部写成了稳定可靠的防守机制。',
-        en: 'Born from the frustration of manually watching ad spend. Iterated rapidly with AI to v1.3.5 across Goods, Live & Brand Ads, solving split DOM headers, brand CPM/CTR tracking, budget-cap alerts, balance warnings, viewport clamping, and silent page freezes.',
+        zh: '最初只是不想再为盯盘耗尽精力，用 AI 一边拆解千川复杂的双表 DOM 与虚拟滚动结构，一边从 v1.0 迭代到 v1.4.0。现在不仅完整打通了千川商品卡、直播全域/调控与品牌投放，更进一步把抖店/巨量百应直播中控台的「双引擎弹讲解 + 场控发言 + 关键词/AI 回评 + 违禁词自检」整合成纯本地免云端的一体化扩展，并复用同一套 AI Key 实现千川 × 中控台跨页联动。',
+        en: 'Iterated rapidly with AI from v1.0 to v1.4.0 across Goods, Live & Brand Ads, and now extended directly into Douyin/Buyin Live Control with dual-engine DOM/API product popup, auto-commenting, keyword/AI chat replies, banned-word filtering, and cross-tab Qianchuan status sync — 100% local with zero cloud login.',
       },
       highlights: [
         {
-          zh: '全链路场景覆盖：同时支持千川商品卡、直播全域/调控、品牌竞价（人群种草/店铺引流/直播加热）与品牌合约预定单',
-          en: 'Full scenario coverage: Goods, Live Uni-Prom/Control, Brand Bid (Seeding/Store/Live Heat) & Brand Contract orders',
+          zh: '抖店/百应直播中控助手（v1.4.0 新增）：支持拟人 DOM 点击 / API 极速静默双引擎切讲解、商品行内嵌循环弹、多品随机区间队列与快捷键秒弹',
+          en: 'New Douyin/Buyin Live Control (v1.4.0): switchable DOM / fast API popup engines, inline loop button, multi-item randomized queues & shortcuts',
         },
         {
-          zh: '全维度预警防线：ROI、品牌 CPM/CTR 效率预警、账户可用余额（自动避开福利金）、预算撞墙与灰保过保，异常四色标色一键定位',
-          en: 'Full-dimension guards: ROI, Brand CPM/CTR, cash balance (excluding bonus credit), budget caps & protection status',
+          zh: '自动场控发言 + 公屏关键词/AI 自动回评：支持 {变量} 话术、置顶、违禁词拦截、防挂机保活，自动复用千川面板 AI Key 零重复配置',
+          en: 'Auto-commenting & keyword/AI chat replies with {variant} templates, pinning, banned-word guard, keep-alive & shared AI Key',
         },
         {
-          zh: '每 30 分钟自动输出投流复盘总结：免接接口内置规则即可理清大盘，也可接入 DeepSeek / 豆包 / 智谱 / 通义生成精细调优建议',
-          en: 'Auto 30-min summary reports via built-in rules (zero API needed) or optional DeepSeek / Doubao / Zhipu / Qwen AI',
+          zh: '全链路千川投流监控：同时覆盖商品卡、直播全域/调控、品牌竞价与品牌合约，实时盯盘 ROI、CPM/CTR、可用余额、预算撞墙与灰保过保',
+          en: 'Full Qianchuan guard across Goods, Live, Brand Bid & Brand Contract: ROI, CPM/CTR, cash balance, budget caps & protection status',
         },
         {
-          zh: '纯本地运行开源免费，窄屏不溢出防闪烁，支持企业微信 / 个人微信 (PushPlus) / Bark / 飞书 / 钉钉五大渠道手机实时触达',
-          en: '100% local & open-source with viewport-clamped UI and 5-channel mobile push (WeCom / PushPlus / Bark / Feishu / DingTalk)',
+          zh: '纯本地开源免费：每 30 分钟输出 AI/规则复盘，支持企微 / PushPlus / Bark / 飞书 / 钉钉五渠道推送，并与中控台跨页联动显示实时战报',
+          en: '100% local & open-source: 30-min AI/rule summaries, 5-channel mobile push, and live Qianchuan-to-LiveControl cross-tab banner',
         },
       ],
-      tags: ['Chrome MV3', '品牌投放支持', 'AI 复盘', '五通道告警'],
-      downloadLabel: { zh: '直接下载安装包 (v1.3.5)', en: 'Download ZIP (v1.3.5)' },
-      downloadUrl: './downloads/Kamisama-Qianchuan-v1.3.5.zip',
-      downloadFileName: 'Kamisama-Qianchuan-v1.3.5.zip',
+      tags: ['Chrome MV3', '直播中控弹讲解', '品牌投放支持', 'AI 复盘/回评'],
+      downloadLabel: { zh: '直接下载安装包 (v1.4.0)', en: 'Download ZIP (v1.4.0)' },
+      downloadUrl: './downloads/Kamisama-Qianchuan-v1.4.0.zip',
+      downloadFileName: 'Kamisama-Qianchuan-v1.4.0.zip',
       videoUrl: './20261201_v134_tutorial/Kamisama_Tutorial_v134_web.mp4',
       videoPoster: './20261201_v134_tutorial/poster.webp',
       videoTitle: {
@@ -257,84 +257,84 @@ export const PROFILE = {
       videoDuration: '01:45',
       installSteps: [
         {
-          zh: '点击下方「直接下载安装包」获取 Kamisama-Qianchuan-v1.3.5.zip，双击解压出文件夹（老版本直接覆盖原目录重载即可保留配置）。',
-          en: 'Click "Download ZIP" below and unzip Kamisama-Qianchuan-v1.3.5.zip into a folder (overwrite existing folder to keep settings).',
+          zh: '点击下方「直接下载安装包」获取 Kamisama-Qianchuan-v1.4.0.zip，双击解压出文件夹（老版本直接覆盖原目录重载即可保留配置）。',
+          en: 'Click "Download ZIP" below and unzip Kamisama-Qianchuan-v1.4.0.zip into a folder (overwrite existing folder to keep settings).',
         },
         {
           zh: '在 Chrome 地址栏输入 chrome://extensions（Edge 输入 edge://extensions），打开右上角「开发者模式」。',
           en: 'Open chrome://extensions (or edge://extensions) and enable "Developer mode" at top right.',
         },
         {
-          zh: '点击左上角「加载已解压的扩展程序」，选中含 manifest.json 的文件夹，刷新千川页面即可开始监控。',
-          en: 'Click "Load unpacked", select the folder containing manifest.json, and refresh Qianchuan to start.',
+          zh: '点击左上角「加载已解压的扩展程序」，选中含 manifest.json 的文件夹，刷新千川或抖店/百应中控台页面即可使用。',
+          en: 'Click "Load unpacked", select the folder containing manifest.json, and refresh Qianchuan or Douyin/Buyin Live Control to start.',
         },
       ],
       linkLabel: { zh: '前往 GitHub 查看源码', en: 'View on GitHub' },
       linkUrl: 'https://github.com/Nuff5a1d/Kamisama-Qianchuan',
     },
     {
-      id: 'daqian-saving-miniprogram',
+      id: 'daqian-yangmao-miniprogram',
       category: 'tool',
-      status: 'live',
-      version: 'v1.0.3',
+      status: 'reviewing',
+      version: 'v1.0.12',
       featured: true,
       visualType: 'miniprogram',
       title: {
-        zh: '大千世界省钱卡',
-        en: 'Daqian Saving Card',
+        zh: '大千羊毛',
+        en: 'Daqian Yangmao',
       },
       subtitle: {
-        zh: '美团外卖/闪购领券 + 干饭神器三合一 · 微信小程序',
-        en: 'Food & Delivery Coupons + Daily Meal Picker · WeChat Mini Program',
+        zh: '界屿通卡 · 全平台外卖咖啡领券 + 三形态「今天吃啥」 · 微信小程序（已提审）',
+        en: 'Jieyu Pass · Multi-Platform Coupons & 3-Mode Meal Picker · WeChat Mini Program (In Review)',
       },
       summary: {
-        zh: '原生零依赖微信小程序，支持手机与电脑微信双端秒开。聚合 6 大美团外卖/神券包/到店团购/闪购商超红包，一键直跳美团官方领券；更内置「今天吃什么」摇一摇大转盘（可甩给好友定生死）、满减凑单/AA 计算器与热量估算。',
-        en: 'Zero-bloat native WeChat Mini Program for mobile & desktop. Aggregates 6 official Meituan delivery/mart/dining coupon hubs alongside a shake-to-spin meal wheel, split-bill & promo calculator, and calorie tracker.',
+        zh: '已正式更名为「大千羊毛」，现已提交微信审核、预计近 2–3 天上线。零广告聚合 23 个官方领券入口（美团/饿了么/京东外卖/瑞幸/星巴克/喜茶/肯德基/超市卡/滴滴影票）按平台归拢；支持深浅色随系统切黑金/冷灰、像素小羊顶金币吃蘑菇彩蛋，以及三形态「今天吃啥」80 道菜筛选器。',
+        en: 'Renamed to Daqian Yangmao — now submitted for WeChat review and expected to launch in 2–3 days. Ad-free hub uniting 23 official coupon portals grouped by platform, system-adaptive Obsidian/Braun themes, an 8-bit sheep coin-block bonus, and a 3-mode 80-dish meal picker.',
       },
       story: {
-        zh: '每天点外卖前总要纠结“吃什么”和“有没有大额红包”，索性自己做了一个干净好用的微信小程序：不塞花里胡哨的广告，3 秒顺手领完主力神券，顺带转个盘、算个满减 AA，自己和身边朋友天天都在用。',
-        en: 'Built to solve the two universal lunch dilemmas: “what should we eat?” and “where are the best coupons?”. Clean, fast, ad-free, and genuinely useful every single day.',
+        zh: '最初只是想解决每天点餐前“吃什么”和“到处找红包”两个小痛点，一路打磨到了 v1.0.12：把美团、饿了么、京东外卖和咖啡快餐超市卡按平台清清爽爽归拢，做了跟随系统深浅色自动切换的黑金/冷灰/墨绿三套皮肤，还塞进了领满 5 张吃蘑菇变大的像素小羊进度条，以及腕表盘 / 机械滚轮 / 昭和食券机三种手感的选餐器。目前已完成提审，预计近两三天就能在微信直接搜到。',
+        en: 'Started as a clean tool to solve “what to eat” and “where are the coupons”, then evolved all the way to v1.0.12: platform-grouped deals across delivery, coffee, fast food & mart, OS-synced Obsidian/Braun/Forest themes, an 8-bit coin-block sheep that powers up every 5 claims, and 3 tactile meal pickers. Submitted for WeChat review — launching in 2–3 days.',
       },
       highlights: [
         {
-          zh: '6 大官方神券聚合：美团外卖天天神券、赏金红包、9.9 抢 360 元神券包、到店 1 折团购、闪购与商超专场，支持连点顺手全领',
-          en: '6 curated official Meituan hubs (daily delivery, bonus red envelopes, 360-yuan bundle, dining deals & instant mart)',
+          zh: '23 个全平台官方神券按平台归拢：覆盖美团、饿了么、京东外卖、瑞幸/星巴克/喜茶/奈雪、肯德基/汉堡王/必胜客、超市卡与滴滴/特惠影票，打开默认直达外卖红包',
+          en: '23 official portals neatly grouped by platform: Meituan, Ele.me, JD Delivery, Luckin/Starbucks/Heytea, KFC/Burger King/Pizza Hut, Mart & Didi/Movies',
         },
         {
-          zh: '「今天吃什么」幸运大转盘：支持口味偏好组合、自定义私藏菜、摇一摇震动开转，还能把整盘菜单直接「甩给好友定生死」',
-          en: 'Interactive “What to Eat” wheel with flavor filters, custom dishes, shake-to-spin, and friend-challenge sharing',
+          zh: '像素小羊顶金币进度条：每领 1 张顺手顶出金币，集满 5 颗掉落超级蘑菇触发变大彩蛋，搭配「顶下一张」连领按钮，每天顺手薅券更有手感',
+          en: '8-bit pixel sheep coin-block stage: every claim bumps a coin block, and every 5 claims drop a Super Mushroom power-up with a 1-tap “Next Deal” button',
         },
         {
-          zh: '实用干饭三合一：内置外卖满减凑单 & 多人拼单 AA 计算器，以及菜品预估热量速记',
-          en: 'All-in-one dining toolkit: promo threshold & group AA split calculator plus quick meal calorie logging',
+          zh: '原生深浅色跟随系统：自动在「黑金」与「冷灰」主题间无缝切换，也支持一键手动切「墨绿」皮肤，干净克制无弹窗广告',
+          en: 'Native OS dark/light theme sync switching between Obsidian Gold and Braun Grey automatically, plus a manual Forest Green theme with zero ad clutter',
         },
         {
-          zh: '原生轻量秒开，支持每日领券打卡与远程热更新活动，微信搜「大千世界省钱卡」即可使用',
-          en: 'Instant native startup with daily check-in tracking and remote hot-updatable deals — search “大千世界省钱卡” in WeChat',
+          zh: '三形态「今天吃啥」80 道菜选餐器：支持腕表盘 / 机械滚轮机 / 昭和食券机三种交互，带不辣/微辣/重辣/带汤筛选、自定义分组、剪贴板批量导入与常吃记忆，抽完直达对应品牌领券',
+          en: '3-mode “What to Eat” picker (Watch Wheel / Mechanical Drum / Retro Ticket) with 80 dishes, spicy/soup filters, custom groups, clipboard batch import & brand-matched coupon jump',
         },
       ],
-      tags: ['微信小程序', '美团神券', '今天吃什么转盘', 'AA 凑单'],
+      tags: ['微信小程序', '已提审', '全平台神券', '像素小羊彩蛋', '今天吃啥'],
       installTitle: {
-        zh: '微信快速体验（2 步）',
-        en: 'How to Open in WeChat (2 Steps)',
+        zh: '上线进度与体验方式（已提审 · 预计近 2–3 天上线）',
+        en: 'Launch Status & Early Access (In Review · ~2–3 Days)',
       },
       installSteps: [
         {
-          zh: '点击下方「复制小程序名称」，打开微信顶部搜索框粘贴并搜索「大千世界省钱卡」。',
-          en: 'Click "Copy Mini Program Name" below and paste "大千世界省钱卡" into WeChat search.',
+          zh: '小程序已正式更名为「大千羊毛」，最新 v1.0.12 版本现已提交微信官方审核，预计近 2–3 天正式上线。',
+          en: 'Officially renamed to "大千羊毛" (v1.0.12). Currently under WeChat review and expected to go live within 2–3 days.',
         },
         {
-          zh: '进入后点右上角「··· → 添加到我的小程序」，每天点外卖前 3 秒顺手领红包、转盘选干饭。',
-          en: 'Pin it to "My Mini Programs" for 3-second daily coupon claiming and meal spinning.',
+          zh: '上线后点下方「复制新名称」，打开微信顶部搜索「大千羊毛」即可秒开；想抢先试玩体验版，可直接点右侧加微信获取。',
+          en: 'Once live, copy "大千羊毛" and paste into WeChat search to open instantly — or add me on WeChat for early beta access.',
         },
       ],
-      copyActionText: '大千世界省钱卡',
-      copyActionLabel: { zh: '复制小程序名去微信搜', en: 'Copy Name for WeChat' },
+      copyActionText: '大千羊毛',
+      copyActionLabel: { zh: '复制新名称「大千羊毛」', en: 'Copy Name "大千羊毛"' },
       copyActionFeedback: {
-        zh: '已复制「大千世界省钱卡」，打开微信顶部搜索即可进入',
-        en: 'Copied "大千世界省钱卡" — paste into WeChat search!',
+        zh: '已复制「大千羊毛」（已提审，预计近 2–3 天可在微信搜到）',
+        en: 'Copied "大千羊毛" (in WeChat review, launching in ~2–3 days)',
       },
-      linkLabel: { zh: '加微信领体验码 / 交流', en: 'Contact on WeChat' },
+      linkLabel: { zh: '加微信抢先体验 / 交流', en: 'Early Access on WeChat' },
       linkUrl: '#contact',
     },
     {
@@ -436,8 +436,8 @@ export const PROFILE = {
         en: 'Why naive DOM scripts break on modern ad dashboards — lessons from handling virtual tables, split headers, and SPA route switching.',
       },
       shareCopy: {
-        zh: '刚把「Kamisama 全链路千川监控插件」升级到 v1.3.5（新增品牌投放全场景监控），主页里可以直接下载体验。',
-        en: 'Just shipped v1.3.5 of Kamisama Qianchuan Monitor with full Brand Ads support — available for direct download on my homepage.',
+        zh: '刚把「Kamisama 全链路千川监控插件」升级到 v1.4.0（重磅新增抖店/百应直播中控双引擎弹讲解 + 自动场控发言与 AI 回评），主页里可以直接下载体验。',
+        en: 'Just shipped v1.4.0 of Kamisama Qianchuan Monitor with a built-in Douyin/Buyin Live Control assistant (dual-engine product popup + AI chat reply) — available for direct download on my homepage.',
       },
       paragraphs: [
         {
@@ -584,35 +584,35 @@ export const PROFILE = {
     },
     {
       id: 'rm-live-popup',
-      status: 'planned',
-      priority: 'P2',
-      source: { zh: '作者规划', en: 'Creator Roadmap' },
-      fromCommunity: false,
+      status: 'shipped',
+      priority: 'P0',
+      source: { zh: '已发布 · v1.4.0', en: 'Shipped · v1.4.0' },
+      fromCommunity: true,
       target: { zh: '全链路千川', en: 'Qianchuan Extension' },
       title: {
-        zh: '直播中控台商品弹窗讲解辅助',
-        en: 'Live Console Product Popup Assistant',
+        zh: '抖店/百应直播中控台双引擎弹讲解 + 行内循环弹 + 快捷键',
+        en: 'Douyin/Buyin Live Control Dual-Engine Auto-Popup & Shortcuts',
       },
       description: {
-        zh: '结合直播间讲解节奏，支持中控台商品卡片定时弹窗与讲解状态辅助切换，减少场控高强度重复手动点击。',
-        en: 'Assists live-room operators with timed product card popups and explanation cues aligned with stream pacing.',
+        zh: 'v1.4.0 已正式上线！支持拟人 DOM 点击与 API 极速静默模式一键切换，商品行内嵌「🔁循环弹」按钮、多品队列连弹次数与随机间隔、Alt+数字快捷键秒弹、防挂机保活及千川战报跨页联动。',
+        en: 'Shipped in v1.4.0! Switchable DOM / fast API popup engines, inline per-item loop buttons, randomized multi-item queues, Alt+key shortcuts, keep-alive, and live Qianchuan cross-tab banner.',
       },
       date: '2026.12',
     },
     {
       id: 'rm-live-ai-reply',
-      status: 'planned',
-      priority: 'P2',
-      source: { zh: '作者规划', en: 'Creator Roadmap' },
-      fromCommunity: false,
+      status: 'shipped',
+      priority: 'P0',
+      source: { zh: '已发布 · v1.4.0', en: 'Shipped · v1.4.0' },
+      fromCommunity: true,
       target: { zh: '全链路千川', en: 'Qianchuan Extension' },
       title: {
-        zh: '直播间 AI 公屏互动自动回复',
-        en: 'AI Live Chat Auto-Reply Assistant',
+        zh: '直播间自动场控发言 + 公屏关键词/AI 自动回复 + 违禁词拦截',
+        en: 'Live Auto-Comments + Keyword/AI Chat Reply + Banned-Word Guard',
       },
       description: {
-        zh: '识别公屏高频尺码、材质、发货时效与活动疑问，按自定义商品知识库智能回复，帮主播接住每一波自然进房流量。',
-        en: 'Detects frequent sizing, shipping, and promo questions in live chat and replies using your custom product knowledge base.',
+        zh: 'v1.4.0 已正式上线！支持 {老铁/宝宝} 变量话术轮播、置顶与违禁词自检，旁路拦截中控台实时评论，关键词优先回复、未命中自动复用千川 AI Key 兜底口语回评。',
+        en: 'Shipped in v1.4.0! Variant auto-commenting with pinning & banned-word filtering, plus live comment interception with keyword rules and shared-key AI fallback replies.',
       },
       date: '2026.12',
     },
@@ -705,6 +705,7 @@ export const UI_TEXT = {
     },
     status: {
       live: { zh: '已上线', en: 'Live' },
+      reviewing: { zh: '已提审 · 即将上线', en: 'In Review · Soon' },
       building: { zh: '开发中', en: 'Building' },
       exploring: { zh: '孵化中', en: 'Exploring' },
     },

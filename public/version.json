@@ -1,5 +1,5 @@
 {
-  "version": "1.3.5",
-  "downloadUrl": "https://www.kamisama.si/downloads/Kamisama-Qianchuan-v1.3.5.zip",
-  "notes": "新增千川品牌投放全场景监控（品牌竞价人群种草/店铺引流/直播加热 + 品牌合约预定单 + CPM/CTR预警），修复窄屏横屏面板溢出与仅整体ROI 3秒闪烁"
+  "version": "1.4.0",
+  "downloadUrl": "https://www.kamisama.si/downloads/Kamisama-Qianchuan-v1.4.0.zip",
+  "notes": "重磅新增抖店/巨量百应直播中控助手：拟人DOM/API双引擎智能弹讲解、商品行内一键循环弹、快捷键切品、自动场控发言、公屏关键词/AI自动回评（复用千川AI Key）、防挂机保活、定时提醒、违禁词拦截与千川跨页联动"
 }

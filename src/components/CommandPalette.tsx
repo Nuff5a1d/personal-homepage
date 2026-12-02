@@ -94,7 +94,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         group: 'nav',
         label: lang === 'zh' ? '前往：精选作品' : 'Go to Selected Work',
         hint: '#projects',
-        keywords: 'projects work portfolio 作品 千川 插件 mv',
+        keywords: 'projects work portfolio 作品 千川 插件 mv 大千羊毛 小程序',
         icon: <ArrowRight className="w-4 h-4" />,
         run: () => scrollToSection('projects'),
       },

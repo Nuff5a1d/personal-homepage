@@ -94,7 +94,7 @@ const RoiMiniPreview: React.FC<{ lang: Lang }> = ({ lang }) => {
           <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
           {lang === 'zh' ? '秒级监控中' : 'Live Guard'}
         </span>
-        <span className="font-mono text-zinc-500">v1.3.5</span>
+        <span className="font-mono text-zinc-500">v1.4.0</span>
       </div>
 
       <div className="flex items-end justify-between gap-3">
@@ -329,21 +329,24 @@ const IdeaLabMiniPreview: React.FC<{ lang: Lang }> = ({ lang }) => {
 
 const COUPON_PICKS = {
   zh: [
-    { food: '黄焖鸡米饭', deal: '外卖大额神券' },
-    { food: '脆皮烤鸭拌饭', deal: '9.9抢360券包' },
-    { food: '生椰拿铁 + 贝果', deal: '到店团购 1 折起' },
-    { food: '麻辣香锅加肥牛', deal: '闪购商超红包' },
+    { food: '脆皮烧鸭饭', deal: '美团天天神券' },
+    { food: '麻辣香锅加肥牛', deal: '饿了么大额券' },
+    { food: '黑椒牛柳意面', deal: '京东外卖餐补' },
+    { food: '生椰拿铁 + 贝果', deal: '瑞幸直点特惠' },
+    { food: '香辣鸡腿堡套餐', deal: '肯德基 5 折起' },
   ],
   en: [
-    { food: 'Braised Chicken', deal: 'Daily Delivery' },
-    { food: 'Roast Duck Bowl', deal: '360 Coupon Pack' },
-    { food: 'Coconut Latte', deal: 'Dining 90% Off' },
-    { food: 'Spicy Pot', deal: 'Instant Mart' },
+    { food: 'Roast Duck Bowl', deal: 'Meituan Daily' },
+    { food: 'Spicy Beef Pot', deal: 'Ele.me Voucher' },
+    { food: 'Pepper Beef Pasta', deal: 'JD Delivery' },
+    { food: 'Coconut Latte', deal: 'Luckin Direct' },
+    { food: 'Spicy Burger Set', deal: 'KFC 50% Off' },
   ],
 };
 
 const MiniProgramPreview: React.FC<{ lang: Lang }> = ({ lang }) => {
   const [pickIdx, setPickIdx] = useState(0);
+  const [coins, setCoins] = useState(2);
   const [spinning, setSpinning] = useState(false);
   const picks = COUPON_PICKS[lang];
 
@@ -358,33 +361,37 @@ const MiniProgramPreview: React.FC<{ lang: Lang }> = ({ lang }) => {
     e.stopPropagation();
     if (spinning) return;
     setSpinning(true);
-    setPickIdx((prev) => (prev + 1 + Math.floor(Math.random() * (picks.length - 1))) % picks.length);
-    window.setTimeout(() => setSpinning(false), 360);
+    setPickIdx((prev) => (prev + 1) % picks.length);
+    setCoins((prev) => (prev >= 5 ? 1 : prev + 1));
+    window.setTimeout(() => setSpinning(false), 320);
   };
 
   const current = picks[pickIdx];
+  const isSuper = coins === 5;
 
   return (
     <div className="mt-5 p-4 rounded-2xl bg-gradient-to-br from-[#1f1708] via-[#171412] to-[#121215] text-white border border-amber-400/20 shadow-inner">
-      <div className="flex items-center justify-between text-[11px] text-amber-200/80 mb-2.5">
-        <span className="inline-flex items-center gap-1.5 font-medium text-amber-300">
-          <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
-          {lang === 'zh' ? '微信小程序 · 领券 & 干饭' : 'WeChat Mini Program'}
+      <div className="flex items-center justify-between gap-2 text-[11px] text-amber-200/80 mb-2.5">
+        <span className="inline-flex items-center gap-1.5 font-medium text-sky-300 truncate">
+          <span className="w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse shrink-0" />
+          <span className="truncate">
+            {lang === 'zh' ? '已提审 · 预计 2–3 天上线' : 'In Review · ~2–3 Days'}
+          </span>
         </span>
         <button
           type="button"
           onClick={handleQuickSpin}
-          className="px-2 py-0.5 rounded-full text-[10px] font-medium bg-amber-400/15 hover:bg-amber-400/25 text-amber-200 border border-amber-400/25 transition-colors"
-          title={lang === 'zh' ? '试抽今天吃什么' : 'Spin meal'}
+          className="px-2 py-0.5 rounded-full text-[10px] font-medium bg-amber-400/15 hover:bg-amber-400/25 text-amber-200 border border-amber-400/25 transition-colors shrink-0"
+          title={lang === 'zh' ? '顶一下切换神券与菜单' : 'Bump coin & spin meal'}
         >
-          {spinning ? '...' : lang === 'zh' ? '转一下' : 'Spin'}
+          {spinning ? '+1' : lang === 'zh' ? '顶一下' : 'Bump'}
         </button>
       </div>
 
       <div className="flex items-center justify-between gap-2">
         <div className="min-w-0">
           <div className="text-[10px] text-zinc-400">
-            {lang === 'zh' ? '今天吃什么 · 随机抽签' : 'Meal Wheel'}
+            {lang === 'zh' ? '今天吃啥 · 80 道菜三形态' : 'Meal Picker · 80 Dishes'}
           </div>
           <div className="text-sm font-semibold text-white truncate mt-0.5">
             {current.food}
@@ -395,9 +402,27 @@ const MiniProgramPreview: React.FC<{ lang: Lang }> = ({ lang }) => {
         </span>
       </div>
 
-      <div className="mt-3 pt-2.5 border-t border-white/[0.08] flex items-center justify-between text-[10px] text-zinc-400">
+      <div className="mt-3 pt-2.5 border-t border-white/[0.08] flex items-center justify-between gap-2 text-[10px] text-zinc-400">
         <span className="truncate">
-          {lang === 'zh' ? '6 大美团神券 · 摇一摇转盘 · AA 凑单' : '6 Meituan Deals · Meal Wheel · AA Split'}
+          {lang === 'zh' ? '23 全平台神券 · 随系统深浅色' : '23 Deals · OS Theme Sync'}
+        </span>
+        <span
+          className="inline-flex items-center gap-1 shrink-0 font-mono"
+          title={lang === 'zh' ? '满 5 颗触发像素羊吃蘑菇彩蛋' : '5 coins unlock Super Mushroom'}
+        >
+          {[1, 2, 3, 4, 5].map((n) => (
+            <span
+              key={n}
+              className={[
+                'w-2 h-2 rounded-[2px] transition-all duration-200',
+                n <= coins
+                  ? isSuper
+                    ? 'bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.7)]'
+                    : 'bg-amber-400'
+                  : 'bg-white/15',
+              ].join(' ')}
+            />
+          ))}
         </span>
       </div>
     </div>
@@ -429,6 +454,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
 
   const statusStyles: Record<ProjectItem['status'], string> = {
     live: 'bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 border-emerald-500/20',
+    reviewing: 'bg-sky-500/12 text-sky-700 dark:text-sky-300 border-sky-500/20',
     building: 'bg-amber-500/12 text-amber-700 dark:text-amber-300 border-amber-500/20',
     exploring: 'bg-purple-500/12 text-purple-700 dark:text-purple-300 border-purple-500/20',
   };
@@ -797,8 +823,22 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
             )}
 
             {selectedProject.installSteps && selectedProject.installSteps.length > 0 && (
-              <div className="mt-6 p-4 rounded-2xl bg-emerald-500/[0.06] dark:bg-emerald-500/[0.08] border border-emerald-500/15">
-                <div className="text-xs font-semibold tracking-wider text-emerald-700 dark:text-emerald-300 mb-2">
+              <div
+                className={[
+                  'mt-6 p-4 rounded-2xl border',
+                  selectedProject.status === 'reviewing'
+                    ? 'bg-sky-500/[0.06] dark:bg-sky-500/[0.08] border-sky-500/20'
+                    : 'bg-emerald-500/[0.06] dark:bg-emerald-500/[0.08] border-emerald-500/15',
+                ].join(' ')}
+              >
+                <div
+                  className={[
+                    'text-xs font-semibold tracking-wider mb-2',
+                    selectedProject.status === 'reviewing'
+                      ? 'text-sky-700 dark:text-sky-300'
+                      : 'text-emerald-700 dark:text-emerald-300',
+                  ].join(' ')}
+                >
                   {selectedProject.installTitle
                     ? selectedProject.installTitle[lang]
                     : lang === 'zh'
