@@ -21,7 +21,7 @@ export default function App() {
   });
 
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
-    const saved = localStorage.getItem('homepage_theme');
+    const saved = localStorage.getItem('kamisama_theme_v2');
     return saved === 'light' ? 'light' : 'dark';
   });
 
@@ -63,7 +63,7 @@ export default function App() {
     } else {
       root.classList.remove('dark');
     }
-    localStorage.setItem('homepage_theme', theme);
+    localStorage.setItem('kamisama_theme_v2', theme);
   }, [theme]);
 
   useEffect(() => {

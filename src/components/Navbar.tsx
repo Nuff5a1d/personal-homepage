@@ -86,7 +86,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         'fixed top-0 left-0 right-0 z-50 transition-all duration-300',
         scrolled
           ? 'bg-[#F4F1EA]/90 dark:bg-[#0B0B0A]/90 backdrop-blur-md border-b border-[#171614]/10 dark:border-[#EFECE6]/10'
-          : 'bg-gradient-to-b from-[#F4F1EA]/90 dark:from-[#0B0B0A]/85 to-transparent border-b border-transparent',
+          : 'bg-gradient-to-b from-[#0B0B0A]/85 to-transparent border-b border-transparent',
       ].join(' ')}
     >
       <div className="max-w-[1220px] mx-auto px-5 sm:px-9 h-[68px] flex items-center justify-between gap-4">

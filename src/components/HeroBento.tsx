@@ -35,151 +35,131 @@ export const HeroBento: React.FC<HeroBentoProps> = ({
   return (
     <section
       id="overview"
-      className="relative overflow-hidden border-b border-[#171614]/10 dark:border-[#EFECE6]/10 pt-[88px] pb-14 lg:pt-[104px] lg:pb-20"
+      className="relative min-h-[90vh] flex items-end overflow-hidden bg-[#0B0B0A] text-[#EFECE6] border-b border-[#EFECE6]/10"
     >
-      {/* Subtle darkroom atmospheric glow behind stage */}
+      {/* Layer 1: Wide darkened ambient bleed so 16:9 darkroom edges feel seamless & cinematic */}
+      <img
+        src={PROFILE.heroVisualUrl}
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover object-center scale-110 blur-2xl opacity-30 brightness-50"
+      />
+
+      {/* Layer 2: Seamless Full-Height Darkroom Cinema Frame — zero card border, feathered edges, 100% of "大千世界" + cloud sea + silhouette visible */}
+      <div className="pointer-events-none select-none absolute inset-0 flex justify-center lg:justify-end lg:pr-[6%] overflow-hidden">
+        <div
+          className="relative h-full w-full lg:w-auto lg:aspect-[3/4] max-w-none"
+          style={{
+            WebkitMaskImage:
+              'linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.92) 15%, #000 50%, rgba(0,0,0,0.92) 85%, transparent 100%)',
+            maskImage:
+              'linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.92) 15%, #000 50%, rgba(0,0,0,0.92) 85%, transparent 100%)',
+          }}
+        >
+          <img
+            src={PROFILE.heroVisualUrl}
+            alt={lang === 'zh' ? '大千世界石牌坊与云海' : 'Daqian Shijie Stone Archway & Cloud Sea'}
+            className="w-full h-full object-cover object-[center_20%] lg:object-contain lg:object-top brightness-[0.86] contrast-[1.06] cinema-slow-drift"
+          />
+        </div>
+      </div>
+
+      {/* Layer 3: Darkroom Cinema Vignette — keeps "大千世界" & cloud sea clear while grounding bottom typography */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 hidden dark:block"
+        className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(ellipse 56% 52% at 72% 42%, rgba(92, 118, 160, 0.14), transparent 68%), radial-gradient(ellipse 40% 36% at 18% 72%, rgba(224, 79, 51, 0.08), transparent 65%)',
+            'linear-gradient(180deg, rgba(11,11,10,0.62) 0%, rgba(11,11,10,0.06) 24%, rgba(11,11,10,0.08) 54%, rgba(11,11,10,0.78) 80%, #0B0B0A 100%), linear-gradient(90deg, rgba(11,11,10,0.88) 0%, rgba(11,11,10,0.62) 34%, rgba(11,11,10,0.12) 64%, rgba(11,11,10,0.28) 100%)',
         }}
       />
 
-      <div className="relative z-10 max-w-[1220px] mx-auto px-5 sm:px-9">
-        <div className="grid grid-cols-1 lg:grid-cols-[1.06fr_0.94fr] gap-10 lg:gap-14 items-center">
-          {/* Left column: Darkroom Editorial Copy & AI Manifesto */}
-          <div className="order-2 lg:order-1 flex flex-col justify-center">
-            <div className="flex items-center gap-3 mb-7">
-              <button
-                type="button"
-                onClick={handleAvatarTap}
-                aria-label="Kamisama avatar"
-                className="w-10 h-10 rounded-full overflow-hidden ring-1 ring-[#171614]/15 dark:ring-[#EFECE6]/25 shrink-0 focus:outline-none"
-              >
-                <img
-                  src={PROFILE.avatarUrl}
-                  alt={PROFILE.name[lang]}
-                  className="w-full h-full object-cover"
-                />
-              </button>
-              <div className="font-code text-xs leading-relaxed text-[#78736A] dark:text-[#A6A198]">
-                <div className="text-[#171614] dark:text-[#EFECE6] font-medium">
-                  {PROFILE.name[lang]} · {PROFILE.handle}
-                </div>
-                <div>
-                  {PROFILE.location[lang]} · {PROFILE.role[lang]}
-                </div>
-              </div>
-            </div>
+      {/* Layer 4: Exact Plan 2 Cinema Stage Typography & Actions */}
+      <div className="relative z-10 max-w-[1220px] w-full mx-auto px-5 sm:px-9 pt-[250px] sm:pt-44 lg:pt-36 pb-14 sm:pb-16 grid grid-cols-1 lg:grid-cols-[1.22fr_0.78fr] gap-10 lg:gap-12 items-end">
+        <div>
+          <h1 className="font-editorial text-[44px] sm:text-[58px] lg:text-[72px] font-bold leading-[1.12] tracking-[-0.02em] text-[#EFECE6] mb-6 drop-shadow-[0_6px_28px_rgba(0,0,0,0.65)]">
+            {lang === 'zh' ? (
+              <>
+                理性造工具，
+                <br />
+                感性做
+                <span
+                  className={[
+                    'text-[#E04F33]',
+                    glitchOverdrive ? 'ember-pulse' : '',
+                  ].join(' ')}
+                >
+                  浪漫
+                </span>
+                。
+              </>
+            ) : (
+              <>
+                Sharp tools,
+                <br />
+                raw{' '}
+                <span
+                  className={[
+                    'text-[#E04F33]',
+                    glitchOverdrive ? 'ember-pulse' : '',
+                  ].join(' ')}
+                >
+                  romance
+                </span>
+                .
+              </>
+            )}
+          </h1>
 
-            <h1 className="font-editorial text-[42px] sm:text-[56px] lg:text-[66px] font-bold leading-[1.12] tracking-[-0.02em] text-[#171614] dark:text-[#EFECE6] mb-7">
-              {lang === 'zh' ? (
-                <>
-                  理性造工具，
-                  <br />
-                  感性做
-                  <span
-                    className={[
-                      'text-[#C83E2B] dark:text-[#E04F33]',
-                      glitchOverdrive ? 'ember-pulse' : '',
-                    ].join(' ')}
-                  >
-                    浪漫
-                  </span>
-                  。
-                </>
-              ) : (
-                <>
-                  Sharp tools,
-                  <br />
-                  raw{' '}
-                  <span
-                    className={[
-                      'text-[#C83E2B] dark:text-[#E04F33]',
-                      glitchOverdrive ? 'ember-pulse' : '',
-                    ].join(' ')}
-                  >
-                    romance
-                  </span>
-                  .
-                </>
-              )}
-            </h1>
+          <blockquote className="pl-5 border-l-2 border-[#E04F33] text-[15px] sm:text-[16px] leading-[1.9] text-[#EFECE6]/90 max-w-[610px] drop-shadow-[0_2px_12px_rgba(0,0,0,0.7)]">
+            {PROFILE.aiManifesto.fullText[lang]}
+          </blockquote>
+        </div>
 
-            <blockquote className="pl-5 border-l-2 border-[#C83E2B] dark:border-[#E04F33] text-[15px] sm:text-[16px] leading-[1.9] text-[#433F3A] dark:text-[#EFECE6]/85 max-w-[580px] mb-9">
-              {PROFILE.aiManifesto.fullText[lang]}
-            </blockquote>
-
-            <div className="flex flex-wrap items-center gap-3.5 mb-10">
-              <a
-                href="#projects"
-                className="inline-flex items-center justify-center px-6 py-3 rounded-md bg-[#C83E2B] dark:bg-[#E04F33] hover:bg-[#B03221] dark:hover:bg-[#EA5E42] text-white text-sm font-medium transition-colors"
-              >
-                {lang === 'zh' ? '进入作品剧场' : 'Explore Works'}
-              </a>
-              <button
-                type="button"
-                onClick={onOpenDaqianQr}
-                className="inline-flex items-center justify-center px-6 py-3 rounded-md border border-[#171614]/25 dark:border-[#EFECE6]/25 text-[#171614] dark:text-[#EFECE6] hover:border-[#171614] dark:hover:border-[#EFECE6] hover:bg-black/[0.04] dark:hover:bg-white/[0.06] text-sm font-medium transition-colors"
-              >
-                {lang === 'zh' ? '扫码大千羊毛' : 'Scan Daqian Mini Program'}
-              </button>
-            </div>
-
-            {/* Compact live product index */}
-            <div className="pt-6 border-t border-[#171614]/10 dark:border-[#EFECE6]/10 grid grid-cols-3 gap-4 max-w-[560px]">
-              <div>
-                <div className="font-code text-[11px] text-[#78736A] dark:text-[#6D6861] mb-1">
-                  {lang === 'zh' ? 'Chrome 插件' : 'Extension'}
-                </div>
-                <div className="text-[13px] sm:text-sm font-medium text-[#171614] dark:text-[#EFECE6]">
-                  {lang === 'zh' ? '全链路千川 v1.4.0' : 'Qianchuan v1.4.0'}
-                </div>
+        <div className="flex flex-col items-start lg:items-end gap-5 lg:text-right">
+          <div className="flex items-center lg:flex-row-reverse gap-3">
+            <button
+              type="button"
+              onClick={handleAvatarTap}
+              aria-label="Kamisama avatar"
+              className="w-10 h-10 rounded-full overflow-hidden ring-1 ring-[#EFECE6]/30 shrink-0 focus:outline-none"
+            >
+              <img
+                src={PROFILE.avatarUrl}
+                alt={PROFILE.name[lang]}
+                className="w-full h-full object-cover"
+              />
+            </button>
+            <div className="font-code text-xs leading-[1.85] text-[#EFECE6]/80 drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
+              <div className="text-[#EFECE6] font-medium">
+                {PROFILE.name[lang]} · {PROFILE.handle}
               </div>
               <div>
-                <div className="font-code text-[11px] text-[#2C6B50] dark:text-[#67B892] mb-1">
-                  {lang === 'zh' ? '已正式上线' : 'Live on WeChat'}
-                </div>
-                <div className="text-[13px] sm:text-sm font-medium text-[#171614] dark:text-[#EFECE6]">
-                  {lang === 'zh' ? '大千羊毛 v2.1.1' : 'Daqian v2.1.1'}
-                </div>
+                {PROFILE.location[lang]} · {PROFILE.role[lang]}
               </div>
-              <div>
-                <div className="font-code text-[11px] text-[#B84A62] dark:text-[#E8A1B1] mb-1">
-                  {lang === 'zh' ? '即将上线' : 'Launching Soon'}
-                </div>
-                <div className="text-[13px] sm:text-sm font-medium text-[#171614] dark:text-[#EFECE6]">
-                  {lang === 'zh' ? '小满档期 v2.1.6' : 'Xiaoman v2.1.6'}
-                </div>
+              <div className="text-[#EFECE6]/70">
+                {lang === 'zh'
+                  ? '千川 v1.4.0 / 大千羊毛 v2.1.1 / 小满档期 v2.1.6'
+                  : 'Qianchuan v1.4.0 / Daqian v2.1.1 / Xiaoman v2.1.6'}
               </div>
             </div>
           </div>
 
-          {/* Right column: Full 3:4 Darkroom Matted Portrait Frame — "大千世界" + Cloud Sea + Silhouette 100% Visible! */}
-          <figure className="order-1 lg:order-2 flex flex-col items-center lg:items-end">
-            <div className="relative w-full max-w-[460px] lg:max-w-[500px] aspect-[3/4] rounded-2xl overflow-hidden bg-[#141412] border border-[#171614]/15 dark:border-[#EFECE6]/15 shadow-[0_28px_70px_rgba(0,0,0,0.18)] dark:shadow-[0_32px_90px_rgba(0,0,0,0.72)]">
-              <img
-                src={PROFILE.heroVisualUrl}
-                alt={lang === 'zh' ? '大千世界石牌坊与云海' : 'Daqian Shijie Stone Archway & Cloud Sea'}
-                className="w-full h-full object-cover object-center cinema-slow-drift"
-              />
-              {/* Subtle darkroom top/bottom film vignette that keeps "大千世界" plaque crystal clear */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0"
-                style={{
-                  background:
-                    'linear-gradient(180deg, rgba(11,11,10,0.12) 0%, rgba(11,11,10,0) 24%, rgba(11,11,10,0) 76%, rgba(11,11,10,0.58) 100%)',
-                }}
-              />
-              <figcaption className="absolute bottom-3.5 left-4 right-4 flex items-center justify-between text-xs text-[#EFECE6]/90 font-code">
-                <span>{lang === 'zh' ? '大千世界 · 云海之上' : 'Above the Cloud Sea'}</span>
-                <span className="opacity-75">34.26°N · 108.94°E</span>
-              </figcaption>
-            </div>
-          </figure>
+          <div className="flex flex-wrap items-center lg:justify-end gap-3">
+            <a
+              href="#projects"
+              className="inline-flex items-center justify-center px-6 py-3 rounded-md bg-[#E04F33] hover:bg-[#EA5E42] text-white text-sm font-medium transition-colors shadow-[0_10px_28px_rgba(224,79,51,0.35)]"
+            >
+              {lang === 'zh' ? '进入作品剧场' : 'Explore Works'}
+            </a>
+            <button
+              type="button"
+              onClick={onOpenDaqianQr}
+              className="inline-flex items-center justify-center px-6 py-3 rounded-md bg-[#0B0B0A]/55 backdrop-blur-sm border border-[#EFECE6]/30 text-[#EFECE6] hover:border-[#EFECE6] hover:bg-[#EFECE6]/10 text-sm font-medium transition-colors"
+            >
+              {lang === 'zh' ? '扫码大千羊毛' : 'Scan Daqian Mini Program'}
+            </button>
+          </div>
         </div>
       </div>
     </section>
