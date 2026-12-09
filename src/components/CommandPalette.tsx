@@ -27,6 +27,7 @@ interface CommandPaletteProps {
   onToggleTheme: () => void;
   onToggleOverdrive: () => void;
   onOpenQr: () => void;
+  onOpenDaqianQr: () => void;
   onTrackDownload: (version: string) => void;
   onCopy: (text: string, feedback: string) => void;
 }
@@ -51,6 +52,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   onToggleTheme,
   onToggleOverdrive,
   onOpenQr,
+  onOpenDaqianQr,
   onTrackDownload,
   onCopy,
 }) => {
@@ -92,9 +94,9 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       {
         id: 'nav-projects',
         group: 'nav',
-        label: lang === 'zh' ? '前往：精选作品' : 'Go to Selected Work',
+        label: lang === 'zh' ? '前往：作品剧场' : 'Go to Works',
         hint: '#projects',
-        keywords: 'projects work portfolio 作品 千川 插件 mv 大千羊毛 小程序',
+        keywords: 'projects work portfolio 作品 千川 插件 大千羊毛 小满档期 小程序',
         icon: <ArrowRight className="w-4 h-4" />,
         run: () => scrollToSection('projects'),
       },
@@ -140,6 +142,18 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
               : `Copied email: ${PROFILE.contact.email}`
           );
           onClose();
+        },
+      },
+      {
+        id: 'act-daqian-qr',
+        group: 'action',
+        label: lang === 'zh' ? '扫码打开：大千羊毛小程序 (v2.1.1)' : 'Scan QR: Daqian Yangmao Mini Program',
+        hint: 'WeChat',
+        keywords: 'daqian yangmao coupon meituan qr 大千羊毛 外卖 领券 小程序 扫码',
+        icon: <QrCode className="w-4 h-4 text-emerald-500" />,
+        run: () => {
+          onClose();
+          onOpenDaqianQr();
         },
       },
       {

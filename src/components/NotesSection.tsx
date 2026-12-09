@@ -1,9 +1,7 @@
 import React, { useCallback, useState } from 'react';
-import { ArrowRight, Copy, Sparkles, X } from 'lucide-react';
+import { Copy, X } from 'lucide-react';
 import { Lang, NoteItem, PROFILE, UI_TEXT } from '../data/profile';
 import { useModalEffect } from '../hooks/useModalEffect';
-import { BentoCard } from './BentoCard';
-import { Reveal } from './Reveal';
 
 interface NotesSectionProps {
   lang: Lang;
@@ -11,125 +9,121 @@ interface NotesSectionProps {
 }
 
 export const NotesSection: React.FC<NotesSectionProps> = ({ lang, onCopy }) => {
-  const [activeNote, setActiveNote] = useState<NoteItem | null>(null);
-  const closeNote = useCallback(() => setActiveNote(null), []);
-  useModalEffect(Boolean(activeNote), closeNote);
+  const [selectedNote, setSelectedNote] = useState<NoteItem | null>(null);
+
+  const closeNote = useCallback(() => setSelectedNote(null), []);
+  useModalEffect(Boolean(selectedNote), closeNote);
 
   return (
-    <section id="notes" className="scroll-mt-24 pt-14 sm:pt-18">
-      <Reveal>
-        <div className="mb-6">
-          <h2 className="text-2xl sm:text-3xl font-semibold tracking-[-0.03em] text-[#1D1D1F] dark:text-white">
-            {lang === 'zh' ? '实战手记' : 'Notes'}
+    <section
+      id="notes"
+      className="scroll-mt-20 py-20 sm:py-24 border-b border-[#171614]/10 dark:border-[#EFECE6]/10"
+    >
+      <div className="max-w-[1220px] mx-auto px-5 sm:px-9">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+          <h2 className="font-editorial text-[30px] sm:text-[40px] font-bold leading-[1.2] text-[#171614] dark:text-[#EFECE6]">
+            {UI_TEXT.notes.heading[lang]}
           </h2>
+          <p className="text-[15px] text-[#534F49] dark:text-[#A6A198] max-w-[440px] lg:text-right">
+            {UI_TEXT.notes.subheading[lang]}
+          </p>
         </div>
-      </Reveal>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6">
-        {PROFILE.notes.map((note, idx) => (
-          <Reveal key={note.id} delayMs={idx * 70} className="h-full">
-            <BentoCard
-              interactive
-              onClick={() => setActiveNote(note)}
-              className="p-6 h-full flex flex-col justify-between group"
+        {/* Single-column darkroom editorial journal list */}
+        <div className="border-t border-[#171614]/15 dark:border-[#EFECE6]/15">
+          {PROFILE.notes.map((note) => (
+            <button
+              key={note.id}
+              type="button"
+              onClick={() => setSelectedNote(note)}
+              className="w-full text-left py-7 px-2 sm:px-3 border-b border-[#171614]/10 dark:border-[#EFECE6]/10 grid grid-cols-1 md:grid-cols-[160px_1fr_108px] gap-3 md:gap-6 items-center hover:bg-black/[0.02] dark:hover:bg-[#141412] md:hover:pl-5 transition-all group"
             >
+              <span className="font-code text-xs text-[#78736A] dark:text-[#6D6861]">
+                {note.date} · {note.tag[lang]}
+              </span>
               <div>
-                <div className="flex items-center justify-between gap-2 text-xs mb-3.5">
-                  <span className="px-2.5 py-0.5 rounded-full font-medium bg-black/[0.045] dark:bg-white/[0.08] text-zinc-700 dark:text-zinc-200">
-                    {note.tag[lang]}
-                  </span>
-                  <span className="font-mono text-zinc-400 dark:text-zinc-500">
-                    {note.date}
-                  </span>
-                </div>
-
-                <h3 className="text-lg font-semibold leading-snug tracking-tight text-[#1D1D1F] dark:text-white group-hover:text-[#0071E3] dark:group-hover:text-[#2997FF] transition-colors">
+                <h3 className="font-editorial text-xl sm:text-[22px] font-medium text-[#171614] dark:text-[#EFECE6] group-hover:text-[#C83E2B] dark:group-hover:text-[#E04F33] transition-colors mb-1.5">
                   {note.title[lang]}
                 </h3>
-
-                <p className="text-sm leading-relaxed text-zinc-500 dark:text-zinc-400 mt-2.5 line-clamp-2">
+                <p className="text-sm text-[#534F49] dark:text-[#A6A198] leading-relaxed">
                   {note.excerpt[lang]}
                 </p>
               </div>
-
-              <div className="mt-5 pt-3.5 border-t border-black/[0.05] dark:border-white/[0.07] flex items-center justify-between text-xs font-medium text-[#0071E3] dark:text-[#2997FF]">
-                <span>{UI_TEXT.notes.readMore[lang]}</span>
-                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-              </div>
-            </BentoCard>
-          </Reveal>
-        ))}
+              <span className="text-[13px] font-medium text-[#C83E2B] dark:text-[#E04F33] md:text-right">
+                {UI_TEXT.notes.readMore[lang]}
+              </span>
+            </button>
+          ))}
+        </div>
       </div>
 
-      {/* Apple-style Immersive Reader Modal */}
-      {activeNote && (
+      {/* Note reader modal */}
+      {selectedNote && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-md"
+          className="fixed inset-0 z-[80] flex items-center justify-center p-4 bg-black/80 backdrop-blur-md"
           onClick={closeNote}
         >
-          <article
-            role="dialog"
-            aria-modal="true"
-            className="w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-[32px] bg-white dark:bg-[#161618] border border-black/10 dark:border-white/12 shadow-2xl p-6 sm:p-9 relative"
+          <div
+            className="w-full max-w-[660px] rounded-2xl bg-[#FAF8F3] dark:bg-[#141412] border border-[#171614]/15 dark:border-[#EFECE6]/20 p-6 sm:p-8 max-h-[88vh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
-            <button
-              type="button"
-              onClick={closeNote}
-              aria-label="Close reader"
-              className="absolute top-5 right-5 w-9 h-9 rounded-full bg-black/[0.05] dark:bg-white/[0.08] flex items-center justify-center text-zinc-600 dark:text-zinc-300 hover:bg-black/[0.1] dark:hover:bg-white/[0.15] transition-colors"
-            >
-              <X className="w-4 h-4" />
-            </button>
-
-            <div className="flex items-center gap-2.5 text-xs text-zinc-500 dark:text-zinc-400 mb-3">
-              <span className="px-2.5 py-0.5 rounded-full bg-[#0071E3]/10 dark:bg-[#2997FF]/15 text-[#0071E3] dark:text-[#2997FF] font-medium">
-                {activeNote.tag[lang]}
-              </span>
-              <span className="font-mono">{activeNote.date}</span>
-              <span>·</span>
-              <span>{activeNote.readTime[lang]}</span>
+            <div className="flex items-start justify-between gap-4 mb-5">
+              <div>
+                <div className="font-code text-xs text-[#78736A] dark:text-[#6D6861] mb-2">
+                  {selectedNote.date} · {selectedNote.tag[lang]} · {selectedNote.readTime[lang]}
+                </div>
+                <h3 className="font-editorial text-2xl font-bold leading-snug text-[#171614] dark:text-[#EFECE6]">
+                  {selectedNote.title[lang]}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={closeNote}
+                aria-label="Close note"
+                className="p-2 rounded-full border border-[#171614]/15 dark:border-[#EFECE6]/20 text-[#534F49] dark:text-[#A6A198] hover:text-[#171614] dark:hover:text-[#EFECE6] shrink-0"
+              >
+                <X className="w-4 h-4" />
+              </button>
             </div>
 
-            <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight leading-snug text-[#1D1D1F] dark:text-white pr-8">
-              {activeNote.title[lang]}
-            </h3>
-
-            <div className="mt-6 space-y-4 text-[15px] leading-[1.85] text-zinc-700 dark:text-zinc-300">
-              {activeNote.paragraphs.map((p, idx) => (
+            <div className="space-y-4 text-[15px] leading-[1.85] text-[#433F3A] dark:text-[#A6A198]">
+              {selectedNote.paragraphs.map((p, idx) => (
                 <p key={idx}>{p[lang]}</p>
               ))}
             </div>
 
-            <div className="mt-7 p-5 rounded-2xl bg-black/[0.03] dark:bg-white/[0.04] border border-black/[0.05] dark:border-white/[0.08]">
-              <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#0071E3] dark:text-[#2997FF] mb-3">
-                <Sparkles className="w-3.5 h-3.5" />
-                {UI_TEXT.notes.takeaways[lang]}
+            {selectedNote.takeaways.length > 0 && (
+              <div className="mt-6 pt-5 border-t border-[#171614]/10 dark:border-[#EFECE6]/10">
+                <div className="text-xs font-code text-[#78736A] dark:text-[#6D6861] mb-3">
+                  {UI_TEXT.notes.takeaways[lang]}
+                </div>
+                <ul className="space-y-2 text-sm text-[#171614] dark:text-[#EFECE6]/90">
+                  {selectedNote.takeaways.map((t, i) => (
+                    <li key={i} className="pl-4 relative">
+                      <span
+                        aria-hidden="true"
+                        className="absolute left-0 top-[9px] w-1.5 h-1.5 rounded-full bg-[#C83E2B] dark:bg-[#E04F33]"
+                      />
+                      {t[lang]}
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <ul className="space-y-2 text-sm text-zinc-700 dark:text-zinc-300">
-                {activeNote.takeaways.map((point, idx) => (
-                  <li key={idx} className="flex items-start gap-2">
-                    <span className="text-[#0071E3] dark:text-[#2997FF] font-bold">•</span>
-                    <span>{point[lang]}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            )}
 
-            <div className="mt-7 pt-5 border-t border-black/[0.06] dark:border-white/[0.08] flex items-center justify-between gap-3">
-              <span className="text-xs text-zinc-400">{PROFILE.name[lang]}</span>
+            <div className="mt-7 pt-5 border-t border-[#171614]/10 dark:border-[#EFECE6]/10 flex justify-end">
               <button
                 type="button"
                 onClick={() =>
-                  onCopy(activeNote.shareCopy[lang], UI_TEXT.notes.copiedShare[lang])
+                  onCopy(selectedNote.shareCopy[lang], UI_TEXT.notes.copiedShare[lang])
                 }
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-medium bg-[#1D1D1F] dark:bg-white text-white dark:text-[#1D1D1F] hover:opacity-90 transition-opacity"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-[#C83E2B] dark:bg-[#E04F33] hover:bg-[#B03221] dark:hover:bg-[#EA5E42] text-white text-sm font-medium transition-colors"
               >
                 <Copy className="w-3.5 h-3.5" />
-                {UI_TEXT.notes.copyShare[lang]}
+                <span>{UI_TEXT.notes.copyShare[lang]}</span>
               </button>
             </div>
-          </article>
+          </div>
         </div>
       )}
     </section>
